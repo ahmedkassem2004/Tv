@@ -133,11 +133,12 @@
     .section-head h2 { font-size: 2.2rem; margin-bottom: 10px; }
     .section-head .bar { width: 50px; height: 4px; background: var(--rojo); margin: auto; }
 
-    /* --- TV DISPLAY --- */
+    /* --- TV DISPLAY & HARDWARE SHOWCASE --- */
     .tv-display-container {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
+      gap: 30px;
       margin-bottom: 40px;
     }
     .tv-unit {
@@ -166,6 +167,44 @@
       background: #333;
       margin: 0 auto;
       border-radius: 0 0 10px 10px;
+    }
+
+    /* Tarjeta de hardware integrado (Onn Stick / TV Box) */
+    .hardware-showcase {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 1px solid #eaeaea;
+      padding: 15px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      gap: 20px;
+      max-width: 550px;
+      width: 100%;
+    }
+    .hardware-icon {
+      background: #f4f4f4;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 70px;
+      height: 70px;
+    }
+    .hardware-icon svg {
+      width: 45px;
+      height: 45px;
+      fill: var(--rojo);
+    }
+    .hardware-info h4 {
+      font-size: 1rem;
+      color: #222;
+      margin-bottom: 4px;
+    }
+    .hardware-info p {
+      font-size: 0.85rem;
+      color: #666;
     }
 
     /* --- GRIDS --- */
@@ -211,7 +250,7 @@
     .faq-item { background: white; margin-bottom: 10px; border-radius: 12px; border: 1px solid #eee; overflow: hidden; }
     .faq-btn { width: 100%; padding: 20px; text-align: left; background: none; border: none; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
     .faq-content { max-height: 0; overflow: hidden; transition: 0.3s ease-out; background: #fafafa; }
-    .faq-item.active .faq-content { max-height: 200px; padding: 20px; }
+    .faq-item.active .faq-content { max-height: 250px; padding: 20px; }
 
     /* --- WHATSAPP MEJORADO --- */
     .wa-float {
@@ -230,6 +269,7 @@
       .solidarity-emblem { top: 10px; right: 10px; width: 60px; }
       .solidarity-emblem span { font-size: 6px; }
       .lang-selector { top: 10px; left: 10px; }
+      .hardware-showcase { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -295,6 +335,17 @@
       </div>
       <div class="tv-base"></div>
     </div>
+
+    <!-- Módulo de hardware recomendado (Onn Streaming Stick / TV Box) -->
+    <div class="hardware-showcase">
+      <div class="hardware-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 5h2v5h-2z"/></svg>
+      </div>
+      <div class="hardware-info">
+        <h4 id="hw-title">Compatible con Onn Streaming Stick y TV Box</h4>
+        <p id="hw-desc">Optimizado para dispositivos certificados y genéricos seleccionados para el máximo rendimiento.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -347,7 +398,7 @@
       <li id="prep-1"><b>¿Qué marca es tu televisor?</b> (Samsung, LG, Sony, etc.)</li>
       <li id="prep-2"><b>¿Es un Smart TV moderno o es antiguo?</b></li>
       <li id="prep-3"><b>¿Tu conexión a internet es estable?</b></li>
-      <li id="prep-4" style="color: var(--rojo); font-weight: bold;">¿Sabías que instalamos dispositivos certificados por Google para máxima fluidez?</li>
+      <li id="prep-4" style="color: var(--rojo); font-weight: bold;">¿Sabías que instalamos dispositivos certificados por Google y también dispositivos genéricos seleccionados y probados?</li>
     </ul>
     <p style="margin-top:20px; font-style:italic; text-align:center;" id="prep-footer">¡Con esto podré instalarte el servicio en minutos!</p>
   </div>
@@ -411,7 +462,7 @@
     </div>
     <div class="faq-item">
       <button class="faq-btn"><span id="q2">¿Qué dispositivo instalan?</span> <span>▼</span></button>
-      <div class="faq-content"><p id="a2">Para televisores antiguos o para mejorar la experiencia o para tvs de samsung o LG, instalamos **dispositivos certificados por Google**, lo que garantiza acceso oficial a la Play Store, actualizaciones de seguridad y un rendimiento ultra rápido en alta resolucion.</p></div>
+      <div class="faq-content"><p id="a2">Para televisores antiguos, para mejorar la experiencia o para TVs Samsung y LG, instalamos dispositivos certificados por Google, así como dispositivos genéricos seleccionados y probados que garantizan un gran rendimiento.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-btn"><span id="q3">¿La calidad es FULL HD?</span> <span>▼</span></button>
@@ -430,49 +481,53 @@
     es: {
       load: "Cargando Al-Alam TV...", hero: "Tu televisor ahora es mundial. Accede a <b>más de 11.000 canales internacionales</b>, deportes en vivo y todo el contenido de la Liga Árabe en <b>FULL HD</b>.",
       wa: "¡Contáctanos ahora!", inst: "Instalar Ahora", tInt: "Canales Internacionales", tPrep: "Antes de contactarnos", dPrep: "Para brindarte la mejor ayuda, ten lista esta información:",
-      p1: "<b>¿Qué marca es tu televisor?</b> (Samsung, LG, Sony, etc.)", p2: "<b>¿Es un Smart TV moderno o es antiguo?</b>", p3: "<b>¿Tu conexión a internet es estable?</b>", p4: "¿Sabías que instalamos dispositivos certificados por Google para máxima fluidez?",
+      p1: "<b>¿Qué marca es tu televisor?</b> (Samsung, LG, Sony, etc.)", p2: "<b>¿Es un Smart TV moderno o es antiguo?</b>", p3: "<b>¿Tu conexión a internet es estable?</b>", p4: "¿Sabías que instalamos dispositivos certificados por Google y también dispositivos genéricos seleccionados y probados?",
       pf: "¡Con esto podré instalarte el servicio en minutos!", tLiga: "Cobertura Total Liga Árabe", tMun: "Más de 11.000 Canales Mundiales",
       q1: "¿Necesito antena parabólica?", a1: "No, solo necesitas internet. Nuestra tecnología procesa los 11.000 canales vía IPTV sin cables externos.",
-      q2: "¿Qué dispositivo instalan?", a2: "Para televisores antiguos o para mejorar la experiencia, instalamos dispositivos certificados por Google.",
+      q2: "¿Qué dispositivo instalan?", a2: "Para televisores antiguos o para mejorar la experiencia, instalamos dispositivos certificados por Google y dispositivos genéricos seleccionados y probados.",
       q3: "¿La calidad es FULL HD?", a3: "Sí, el sistema soporta resolución FULL HD para tu hogar en Maicao.",
       dz:"Argelia", sa:"Arabia Saudí", bh:"Baréin", km:"Comoras", dj:"Yibuti", eg:"Egipto", ae:"E. Árabes", iq:"Irak", jo:"Jordania", kw:"Kuwait", lb:"Líbano", ly:"Libia", ma:"Marruecos", mr:"Mauritania", om:"Omán", ps:"Palestina", qa:"Catar", so:"Somalia", sd:"Sudán", sy:"Siria", tn:"Túnez", ye:"Yemen",
-      esp:"España", tur:"Turquía", bra:"Brasil", fra:"França", ale:"Alemania", ita:"Italia", chi:"China", jap:"Japón", col:"Colombia", tv:"Experiencia Visual En Alta Resolución",
+      esp:"España", tur:"Turquía", bra:"Brasil", fra:"França", ale:"Alemania", ita:"Italia", chi:"China", jap:"Japón", col:"Colombia", tv: "Experiencia Visual En Alta Resolución",
+      hwT: "Compatible con Onn Streaming Stick y TV Box", hwD: "Optimizado para dispositivos certificados y genéricos seleccionados para el máximo rendimiento.",
       sT: "¿Buscas un canal en específico?", sD: "Escribe el nombre del canal o país para verificar disponibilidad.", sP: "Ej: Real Madrid TV, CNN, Caracol...", sR: "✅ ¡Disponible en FULL HD!"
     },
     ar: {
       load: "جاري التحميل...", hero: "تلفزيونك أصبح عالمياً الآن. شاهد <b>أكثر من 11,000 قناة دولية</b>، ورياضة مباشرة ومحتوى الدوري العربي بجودة <b>FULL HD</b>.",
       wa: "اتصل بنا الآن!", inst: "تثبيت الآن", tInt: "القنوات الدولية", tPrep: "قبل التواصل معنا", dPrep: "لتقديم أفضل مساعدة، يرجى تجهيز المعلومات التالية:",
-      p1: "<b>ما هي ماركة تلفزيونك؟</b> (سامسونج، إل جي، سوني، إلخ)", p2: "<b>هل هو تلفزيون ذكي حديث أم قديم؟</b>", p3: "<b>هل اتصال الإنترنت لديك مستقر؟</b>", p4: "هل تعلم أننا نقوم بتركيب أجهزة معتمدة من جوجل لأداء فائق؟",
+      p1: "<b>ما هي ماركة تلفزيونك؟</b> (سامسونج، إل جي، سوني، إلخ)", p2: "<b>هل هو تلفزيون ذكي حديث أم قديم؟</b>", p3: "<b>هل اتصال الإنترنت لديك مستقر؟</b>", p4: "هل تعلم أننا نقوم بتركيب أجهزة معتمدة من جوجل بالإضافة إلى أجهزة عامة مختارة ومختبرة؟",
       pf: "بهذه المعلومات يمكنني تثبيت الخدمة لك في دقائق!", tLiga: "تغطية كاملة للدوري العربي", tMun: "أكثر من 11,000 قناة عالمية",
       q1: "هل أحتاج إلى صحن دش؟", a1: "لا، تحتاج فقط إلى إنترنت. تقنيتنا تعمل عبر IPTV بدون أسلاك خارجية.",
-      q2: "ما هو الجهاز الذي يتم تركيبه؟", a2: "بالنسبة للتلفزيونات القديمة أو لتحسين التجربة، نقوم بتركيب أجهزة معتمدة من Google.",
+      q2: "ما هو الجهاز الذي يتم تركيبه؟", a2: "بالنسبة للتلفزيونات القديمة أو لتحسين التجربة، نقوم بتركيب أجهزة معتمدة من Google وأجهزة عامة مختارة ومختبرة بعناية.",
       q3: "هل الجودة FULL HD؟", a3: "نعم، يدعم النظام دقة FULL HD لتستمتع بها في منزلك في مايكاو.",
       dz:"الجزائر", sa:"السعودية", bh:"البحرين", km:"جزر القمر", dj:"جيبوتي", eg:"مصر", ae:"الإمارات", iq:"العراق", jo:"الأردن", kw:"الكويت", lb:"لبنان", ly:"ليبيا", ma:"المغرب", mr:"موريتانيا", om:"عمان", ps:"فلسطين", qa:"قطر", so:"Somalia", sd:"السودان", sy:"سوريا", tn:"تونس", ye:"اليمن",
-      esp:"إسبانيا", tur:"تركيا", bra:"البرازيل", fra:"فرنسا", ale:"ألمانيا", ita:"إيطاليا", chi:"الصين", jap:"اليابان", col:"كولومبيا", tv:"تجربة بصرية عالية الدقة",
+      esp:"إسبانيا", tur:"تركيا", bra:"البرازيل", fra:"فرنسا", ale:"ألمانيا", ita:"إيطاليا", chi:"الصين", jap:"اليابان", col:"كولومبيا", tv: "تجربة بصرية عالية الدقة",
+      hwT: "متوافق مع Onn Streaming Stick و TV Box", hwD: "محسن للأجهزة المعتمدة والأجهزة العامة المختارة لأداء أقصى.",
       sT: "هل تبحث عن قناة معينة؟", sD: "اكتب اسم القناة أو الدولة للتحقق من التوفر.", sP: "مثال: الجزيرة، العربية، بي إن سبورت...", sR: "✅ متوفر بجودة عالية FULL HD!"
     },
     tr: {
       load: "Yükleniyor...", hero: "Televizyonunuz artık dünya çapında. <b>11.000'den fazla uluslararası kanala</b>, canlı sporlara ve tüm Arap Ligi içeriğine <b>FULL HD</b> kalitesinde erişin.",
       wa: "Hemen bize ulaşın!", inst: "Şimdi Kur", tInt: "Uluslararası Kanallar", tPrep: "Bizimle iletişime geçmeden önce", dPrep: "Size en iyi şekilde yardımcı olabilmemiz için bu bilgileri hazırlayın:",
-      p1: "<b>Televizyonunuzun markası nedir?</b> (Samsung, LG, Sony vb.)", p2: "<b>Modern bir Smart TV mi yoksa eski mi?</b>", p3: "<b>İnternet bağlantınız stabil mi?</b>", p4: "Maksimum akıcılık için Google sertifikalı cihazlar kurduğumuzu biliyor muydunuz?",
+      p1: "<b>Televizyonunuzun markası nedir?</b> (Samsung, LG, Sony vb.)", p2: "<b>Modern bir Smart TV mi yoksa eski mi?</b>", p3: "<b>İnternet bağlantınız stabil mi?</b>", p4: "Google sertifikalı cihazların yanı sıra seçilmiş ve test edilmiş jenerik cihazlar da kurduğumuzu biliyor muydunuz?",
       pf: "Bu bilgilerle hizmeti dakikalar içinde kurabilirim!", tLiga: "Arap Ligi Tam Kapsama", tMun: "11.000'den Fazla Dünya Kanalı",
       q1: "Çanak antene ihtiyacım var mı?", a1: "Hayır, sadece internete ihtiyacınız var. Teknolojimiz IPTV üzerinden çalışır.",
-      q2: "Hangi cihazı kuruyorsunuz?", a2: "Eski TV'ler veya daha iyi bir deneyim için Google sertifikalı cihazlar kuruyoruz.",
+      q2: "Hangi cihazı kuruyorsunuz?", a2: "Eski TV'ler veya deneyimi artırmak için Google sertifikalı cihazlar ile test edilip onaylanmış jenerik cihazlar kuruyoruz.",
       q3: "Kalite FULL HD mi?", a3: "Evet, sistem Maicao'daki eviniz için FULL HD çözünürlüğü destekler.",
       dz:"Cezayir", sa:"Suudi Arabistan", bh:"Bahreyn", km:"Komorlar", dj:"Cibuti", eg:"Mısır", ae:"B.A.E.", iq:"Irak", jo:"Ürdün", kw:"Kuveyt", lb:"Lübnan", ly:"Libya", ma:"Fas", mr:"Moritanya", om:"Umman", ps:"Filistin", qa:"Katar", so:"Somali", sd:"Sudan", sy:"Suriye", tn:"Tunus", ye:"Yemen",
-      esp:"İspanya", tur:"Türkiye", bra:"Brezilya", fra:"Fransa", ale:"Almanya", ita:"İtalya", chi:"Çin", jap:"Japonya", col:"Kolombiya", tv:"Yüksek Çözünürlüklü Görsel Deneyim",
+      esp:"İspanya", tur:"Türkiye", bra:"Brezilya", fra:"Fransa", ale:"Almanya", ita:"İtalya", chi:"Çin", jap:"Japonya", col:"Kolombiya", tv: "Yüksek Çözünürlüklü Görsel Deneyim",
+      hwT: "Onn Streaming Stick ve TV Box ile uyumlu", hwD: "Maksimum performans için sertifikalı ve seçilmiş jenerik cihazlarla optimize edilmiştir.",
       sT: "Özel bir kanal mı arıyorsunuz?", sD: "Kanal veya ülke adını yazarak kontrol edin.", sP: "Örn: TRT Spor, ATV, Show TV...", sR: "✅ FULL HD olarak mevcut!"
     },
     pt: {
       load: "Carregando...", hero: "Sua TV ahora é mundial. Acesse <b>mais de 11.000 canais internacionales</b>, esportes ao vivo e todo o contenido da Liga Árabe em <b>FULL HD</b>.",
-      wa: "Contate-nos ahora!", inst: "Instalar Agora", tInt: "Canais Internacionais", tPrep: "Antes de nos contatar", dPrep: "Para ayudarmos mejor, tenha estas informações prontas:",
-      p1: "<b>Qual a marca da sua TV?</b> (Samsung, LG, Sony, etc.)", p2: "<b>É uma Smart TV moderna o antiga?</b>", p3: "<b>Sua conexão de internet é estável?</b>", p4: "Sabia que instalamos dispositivos certificados pelo Google para fluidez máxima?",
+      wa: "Contate-nos ahora!", inst: "Instalar Agora", tInt: "Canais Internacionais", tPrep: "Antes de nos contatar", dPrep: "Para ayudarmos melhor, tenha estas informações prontas:",
+      p1: "<b>Qual a marca da sua TV?</b> (Samsung, LG, Sony, etc.)", p2: "<b>É uma Smart TV moderna o antiga?</b>", p3: "<b>Sua conexão de internet é estável?</b>", p4: "Sabia que instalamos dispositivos certificados pelo Google e também dispositivos genéricos seleccionados e testados?",
       pf: "Com eso, posso instalar o serviço em minutos!", tLiga: "Cobertura Total Liga Árabe", tMun: "Mais de 11.000 Canais Mundiais",
       q1: "Preciso de antena parabólica?", a1: "Não, você só precisa de internet. Nossa tecnologia funciona via IPTV sin cabos externos.",
-      q2: "Qual dispositivo vocês instalam?", a2: "Para TVs antigas o mejor desempenho, instalamos dispositivos certificados pelo Google.",
+      q2: "Qual dispositivo vocês instalam?", a2: "Para TVs antigas ou melhor desempenho, instalamos dispositivos certificados pelo Google e dispositivos genéricos selecionados e testados.",
       q3: "A calidad es FULL HD?", a3: "Sim, o sistema suporta resolução FULL HD para sua casa em Maicao.",
       dz:"Argélia", sa:"Arábia Saudita", bh:"Bahrein", km:"Comores", dj:"Djibuti", eg:"Egito", ae:"E. Árabes", iq:"Iraque", jo:"Jordânia", kw:"Kuwait", lb:"Líbano", ly:"Líbia", ma:"Marrocos", mr:"Mauritânia", om:"Omã", ps:"Palestina", qa:"Catar", so:"Somália", sd:"Sudão", sy:"Síria", tn:"Tunísia", ye:"Iêmen",
-      esp:"Espanha", tur:"Turquia", bra:"Brasil", fra:"França", ale:"Alemanha", ita:"Itália", chi:"China", jap:"Japão", col:"Colômbia", tv:"Experiência Visual Em Alta Resolução",
+      esp:"Espanha", tur:"Turquia", bra:"Brasil", fra:"França", ale:"Alemanha", ita:"Itália", chi:"China", jap:"Japón", col:"Colômbia", tv: "Experiência Visual Em Alta Resolução",
+      hwT: "Compatível com Onn Streaming Stick e TV Box", hwD: "Otimizado para dispositivos certificados e genéricos selecionados para máximo desempenho.",
       sT: "Procura um canal específico?", sD: "Digite o nome do canal ou país para verificar.", sP: "Ex: Globo, Sport TV, SIC...", sR: "✅ Disponível em FULL HD!"
     }
   };
@@ -494,6 +549,8 @@
     document.getElementById('title-liga').innerText = t.tLiga;
     document.getElementById('title-mundial').innerText = t.tMun;
     document.getElementById('tv-title').innerText = t.tv;
+    document.getElementById('hw-title').innerText = t.hwT;
+    document.getElementById('hw-desc').innerText = t.hwD;
     document.getElementById('q1').innerText = t.q1; document.getElementById('a1').innerText = t.a1;
     document.getElementById('q2').innerText = t.q2; document.getElementById('a2').innerText = t.a2;
     document.getElementById('q3').innerText = t.q3; document.getElementById('a3').innerText = t.a3;
@@ -519,46 +576,29 @@
     document.body.style.direction = (lang === 'ar') ? 'rtl' : 'ltr';
   }
 
-  // --- SUPER LOGICA DE BÚSQUEDA AMPLIADA ---
   let channelsDatabase = [];
-  
   async function loadIPTVDatabase() {
     try {
-      // 1. Cargar Base de datos principal (IPTV-ORG)
       const resp1 = await fetch('https://iptv-org.github.io/api/channels.json');
       channelsDatabase = await resp1.json();
-      console.log("Base de datos principal cargada.");
 
-      // 2. Función para procesar listas M3U8 y extraer nombres
       const parseM3U = async (url, countryCode) => {
         try {
           const resp = await fetch(url);
           const text = await resp.text();
-          const lines = text.split('\n');
-          lines.forEach(line => {
+          text.split('\n').forEach(line => {
             if(line.includes('#EXTINF')) {
-              // Extraer el nombre después de la coma
               const nameMatch = line.split(',')[1];
-              if(nameMatch) {
-                channelsDatabase.push({
-                  name: nameMatch.trim(),
-                  country: countryCode
-                });
-              }
+              if(nameMatch) channelsDatabase.push({ name: nameMatch.trim(), country: countryCode });
             }
           });
-        } catch (err) { console.error("Error cargando lista M3U:", url); }
+        } catch (err) {}
       };
 
-      // 3. Cargar las listas solicitadas
       await parseM3U('https://www.tdtchannels.com/lists/tv.m3u8', 'ES');
       await parseM3U('https://www.m3u.cl/lista/total.m3u', 'CL');
-      
-      console.log("Listas M3U añadidas. Total canales en buscador:", channelsDatabase.length);
-
-    } catch (e) { console.error("Error general cargando bases de datos"); }
+    } catch (e) {}
   }
-  
   loadIPTVDatabase();
 
   window.searchResponseText = "✅ ¡Disponible en FULL HD!";
@@ -569,7 +609,6 @@
     const query = e.target.value.toLowerCase().trim();
     if(query.length > 2) {
       searchInput.style.borderColor = 'var(--rojo)';
-      
       const matches = channelsDatabase.filter(c => 
         c.name.toLowerCase().includes(query) || 
         (c.country && c.country.toLowerCase().includes(query))
