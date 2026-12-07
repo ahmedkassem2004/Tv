@@ -533,6 +533,103 @@
     .prep-list li { margin-bottom: 16px; display: flex; align-items: flex-start; font-size: 1.05rem; color: var(--texto); line-height: 1.5; }
     .prep-list li::before { content: "✔"; color: var(--rojo); font-weight: 900; margin-right: 14px; font-size: 1.1rem; }
 
+    /* --- VISOR PDF --- */
+    .pdf-card {
+      background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--azul-noche) 100%);
+      color: var(--blanco);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid rgba(245, 184, 46, 0.32);
+      box-shadow: var(--shadow);
+    }
+    .pdf-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .pdf-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pdf-badge {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      letter-spacing: 0.6px;
+    }
+    .pdf-meta span {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+    }
+    .pdf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pdf-btn-primary {
+      background: linear-gradient(135deg, var(--dorado), #e09f1f);
+      color: var(--azul-noche);
+      padding: 10px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.85rem;
+      transition: 0.25s;
+    }
+    .pdf-btn-primary:hover {
+      background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
+      transform: translateY(-2px);
+    }
+    .pdf-btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: 0.25s;
+    }
+    .pdf-btn-ghost:hover {
+      border-color: var(--dorado);
+      color: var(--dorado-claro);
+    }
+    .pdf-frame-wrap {
+      width: 100%;
+      height: 680px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #101b33;
+      border: 1px solid rgba(245, 184, 46, 0.25);
+    }
+    .pdf-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .pdf-fallback {
+      padding: 36px 24px;
+      text-align: center;
+      color: var(--blanco);
+    }
+    .pdf-fallback p {
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
     /* --- FAQ --- */
     .faq-container { max-width: 820px; margin: auto; }
     .faq-item { background: var(--blanco); margin-bottom: 12px; border-radius: 14px; border: 1px solid var(--borde-suave); overflow: hidden; }
@@ -588,6 +685,7 @@
       .hardware-showcase { flex-direction: column; text-align: center; }
       .logo-frame { width: 120px; height: 120px; }
       .solidarity-pill span { display: none; }
+      .pdf-frame-wrap { height: 480px; }
     }
   </style>
 </head>
@@ -604,6 +702,7 @@
     <li><a href="#ventajas" id="nav-ventajas">Ventajas</a></li>
     <li><a href="#buscador" id="nav-buscador">Buscador</a></li>
     <li><a href="#paises" id="nav-paises">169 Países</a></li>
+    <li><a href="#guia-pdf" id="nav-guia">Guía PDF</a></li>
     <li><a href="#faq" id="nav-faq">Preguntas</a></li>
   </ul>
 
@@ -660,7 +759,7 @@
 
   <div class="hero-cta-group animate__animated animate__fadeInUp">
     <a href="https://wa.me/573238383034" class="btn-hero" id="btn-instalar" target="_blank">Instalar Ahora</a>
-    <a href="#buscador" class="btn-secondary" id="btn-explorar">Explorar Canales</a>
+    <a href="#guia-pdf" class="btn-secondary" id="btn-guia">Ver Guía PDF</a>
   </div>
 
   <div class="stats-strip animate__animated animate__fadeInUp">
@@ -810,6 +909,37 @@
   </div>
 </section>
 
+<!-- GUÍA PDF INTEGRADA -->
+<section class="reveal" id="guia-pdf">
+  <div class="section-head">
+    <h2 id="pdf-title">Guía de Acceso y Funciones (PDF)</h2>
+    <p id="pdf-desc">Consulta las instrucciones para tener el servicio y revisa el detalle completo de sus funciones.</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="pdf-card">
+    <div class="pdf-toolbar">
+      <div class="pdf-meta">
+        <span class="pdf-badge">PDF</span>
+        <span id="pdf-filename">guia-al-alam-tv.pdf</span>
+      </div>
+      <div class="pdf-actions">
+        <a href="guia-al-alam-tv.pdf" target="_blank" rel="noopener" class="pdf-btn-ghost" id="pdf-open-tab">Abrir en pestaña nueva</a>
+        <a href="guia-al-alam-tv.pdf" download="guia-al-alam-tv.pdf" class="pdf-btn-primary" id="pdf-download-btn">Descargar PDF</a>
+      </div>
+    </div>
+
+    <div class="pdf-frame-wrap">
+      <iframe src="guia-al-alam-tv.pdf#view=FitH" title="Guía al-alam TV PDF">
+        <div class="pdf-fallback">
+          <p id="pdf-fallback-text">Tu navegador no pudo mostrar el PDF directamente aquí.</p>
+          <a href="guia-al-alam-tv.pdf" download="guia-al-alam-tv.pdf" class="pdf-btn-primary">Descargar guía en PDF</a>
+        </div>
+      </iframe>
+    </div>
+  </div>
+</section>
+
 <!-- COBERTURA PAÍSES -->
 <section class="reveal" id="paises">
   <div class="flags-section-box">
@@ -908,7 +1038,12 @@
       hTitle: "¡Lleva <span class='highlight'>al-alam TV</span> a tu TV Box y teléfono Android!",
       hSub: "Televisión en directo, a tu manera.",
       hero: "Accede a <b>169 países</b> y <b>más de 11.000 canales internacionales</b>, deportes en vivo y toda la Liga Árabe en <b>FULL HD</b> con arranque ultra rápido mediante caché integrada.",
-      inst: "Instalar Ahora", exp: "Explorar Canales",
+      inst: "Instalar Ahora", exp: "Ver Guía PDF",
+      navGuia: "Guía PDF",
+      pdfTitle: "Guía de Acceso y Funciones (PDF)",
+      pdfDesc: "Consulta las instrucciones para tener el servicio y revisa el detalle completo de sus funciones.",
+      pdfOpen: "Abrir en pestaña nueva", pdfDown: "Descargar PDF",
+      pdfFallback: "Tu navegador no pudo mostrar el PDF directamente aquí.",
       st1: "Países disponibles", st2: "Canales en vivo", st3: "Motor estable HD", st4: "Inicio ultra rápido",
       fMainT: "¿Por qué elegir al-alam TV?", fMainD: "Diseñada para fluidez en pantalla grande y dispositivos Android compatibles.",
       f1T: "Configuración Completa", f1D: "Instalación y personalización de tu equipo TV Box, Google TV o teléfono Android con acceso protegido por PIN.",
@@ -938,7 +1073,12 @@
       hTitle: "احصل على <span class='highlight'>al-alam TV</span> على TV Box وهاتف أندرويد!",
       hSub: "بث تلفزيوني مباشر، على طريقتك.",
       hero: "شاهد <b>169 دولة</b> و<b>أكثر من 11,000 قناة دولية</b>، ورياضة مباشرة ومحتوى الدوري العربي بجودة <b>FULL HD</b> مع تشغيل فائق السرعة بفضل الذاكرة المؤقتة.",
-      inst: "تثبيت الآن", exp: "استكشف القنوات",
+      inst: "تثبيت الآن", exp: "عرض دليل PDF",
+      navGuia: "دليل PDF",
+      pdfTitle: "دليل الوصول والمزايا (PDF)",
+      pdfDesc: "اطلع على تعليمات الحصول على الخدمة واستعرض التفاصيل الكاملة لمزايا التطبيق.",
+      pdfOpen: "فتح في تبويب جديد", pdfDown: "تحميل PDF",
+      pdfFallback: "تعذر على المتصفح عرض ملف PDF مباشرة هنا.",
       st1: "دولة متاحة", st2: "قناة مباشرة", st3: "مشغل LVLC مستقر", st4: "تشغيل فائق السرعة",
       fMainT: "لماذا تختار al-alam TV؟", fMainD: "مصمم للسلاسة على الشاشات الكبيرة وأجهزة أندرويد المتوافقة.",
       f1T: "إعداد متكامل", f1D: "تثبيت وتخصيص جهاز TV Box أو Google TV أو هاتف أندرويد مع حماية برمز PIN.",
@@ -968,7 +1108,12 @@
       hTitle: "<span class='highlight'>al-alam TV</span>'yi TV Box ve Android telefonunuza taşıyın!",
       hSub: "Canlı televizyon, sizin tarzınızda.",
       hero: "Entegre önbellek ile ultra hızlı açılış sayesinde <b>169 ülke</b>, <b>11.000'den fazla uluslararası kanal</b>, canlı spor ve Arap Ligi içeriklerine <b>FULL HD</b> erişin.",
-      inst: "Şimdi Kur", exp: "Kanalları Keşfet",
+      inst: "Şimdi Kur", exp: "PDF Rehberi Gör",
+      navGuia: "PDF Rehber",
+      pdfTitle: "Erişim ve Özellikler Rehberi (PDF)",
+      pdfDesc: "Hizmeti edinme talimatlarını inceleyin ve özelliklerin tam detayına göz atın.",
+      pdfOpen: "Yeni sekmede aç", pdfDown: "PDF İndir",
+      pdfFallback: "Tarayıcınız PDF dosyasını doğrudan burada görüntüleyemedi.",
       st1: "Mevcut ülke", st2: "Canlı kanal", st3: "Kararlı LVLC motoru", st4: "Ultra hızlı açılış",
       fMainT: "Neden al-alam TV?", fMainD: "Büyük ekranlarda ve uyumlu Android cihazlarda akıcılık için tasarlandı.",
       f1T: "Tam Kurulum", f1D: "TV Box, Google TV veya Android telefonunuzun PIN korumalı kurulumu ve kişiselleştirilmesi.",
@@ -998,7 +1143,12 @@
       hTitle: "Leve o <span class='highlight'>al-alam TV</span> para sua TV Box e celular Android!",
       hSub: "Televisão ao vivo, do seu jeito.",
       hero: "Acesse <b>169 países</b> e <b>mais de 11.000 canais internacionais</b>, esportes ao vivo e toda a Liga Árabe em <b>FULL HD</b> com inicialização ultra rápida via cache integrado.",
-      inst: "Instalar Agora", exp: "Explorar Canais",
+      inst: "Instalar Agora", exp: "Ver Guia PDF",
+      navGuia: "Guia PDF",
+      pdfTitle: "Guia de Acesso e Funções (PDF)",
+      pdfDesc: "Consulte as instruções para ter o serviço e veja os detalhes completos das funções.",
+      pdfOpen: "Abrir em nova aba", pdfDown: "Baixar PDF",
+      pdfFallback: "Seu navegador não conseguiu exibir o PDF diretamente aqui.",
       st1: "Países disponíveis", st2: "Canais ao vivo", st3: "Motor LVLC estável", st4: "Início ultra rápido",
       fMainT: "Por que escolher o al-alam TV?", fMainD: "Projetado para fluidez em tela grande e dispositivos Android compatíveis.",
       f1T: "Configuração Completa", f1D: "Instalação e personalização do seu TV Box, Google TV ou celular Android com acesso protegido por PIN.",
@@ -1033,6 +1183,12 @@
     document.getElementById('hero-p').innerHTML = t.hero;
     document.getElementById('btn-instalar').innerText = t.inst;
     document.getElementById('btn-explorar').innerText = t.exp;
+    document.getElementById('nav-guia').innerText = t.navGuia;
+    document.getElementById('pdf-title').innerText = t.pdfTitle;
+    document.getElementById('pdf-desc').innerText = t.pdfDesc;
+    document.getElementById('pdf-open-tab').innerText = t.pdfOpen;
+    document.getElementById('pdf-download-btn').innerText = t.pdfDown;
+    document.getElementById('pdf-fallback-text').innerText = t.pdfFallback;
 
     document.getElementById('st-1').innerText = t.st1;
     document.getElementById('st-2').innerText = t.st2;
