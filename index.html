@@ -71,7 +71,7 @@
 
     .nav-links {
       display: flex;
-      gap: 20px;
+      gap: 22px;
       list-style: none;
     }
     .nav-links a {
@@ -315,6 +315,157 @@
     .section-head p { color: var(--texto-muted); max-width: 620px; margin: 0 auto 14px; }
     .section-head .bar { width: 64px; height: 4px; background: linear-gradient(90deg, var(--rojo), var(--dorado)); margin: auto; border-radius: 4px; }
 
+    /* --- CUBÍCULO DE DESCARGA DOWNLOADER --- */
+    .downloader-cubicle {
+      background: linear-gradient(155deg, var(--azul-oscuro) 0%, var(--azul-noche) 100%);
+      color: var(--blanco);
+      border-radius: 26px;
+      padding: 34px;
+      border: 1.5px solid rgba(245, 184, 46, 0.35);
+      box-shadow: 0 22px 48px rgba(6, 13, 28, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    .downloader-cubicle::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 5px;
+      background: linear-gradient(90deg, var(--rojo), var(--dorado));
+    }
+    .downloader-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .code-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(245, 184, 46, 0.55);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .code-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--dorado-claro);
+      font-weight: 800;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .code-value-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .code-number {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      color: var(--blanco);
+    }
+    .copy-code-btn {
+      background: linear-gradient(135deg, var(--dorado), #e09f1f);
+      color: var(--azul-noche);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .copy-code-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
+    }
+    .direct-url-box {
+      background: rgba(6, 13, 28, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .direct-url-box code {
+      color: var(--dorado-claro);
+      font-size: 0.95rem;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .downloader-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dl-btn-red {
+      background: var(--rojo);
+      color: var(--blanco);
+      padding: 13px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.88rem;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dl-btn-red:hover {
+      background: #c8141b;
+      transform: translateY(-2px);
+    }
+    .dl-btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--blanco);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 13px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.25s;
+    }
+    .dl-btn-outline:hover {
+      border-color: var(--dorado);
+      color: var(--dorado-claro);
+    }
+    .downloader-steps {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .downloader-steps h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--dorado);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .downloader-steps ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.5;
+    }
+    .downloader-steps ol li b {
+      color: var(--blanco);
+    }
+
     /* --- 4 PILARES (ESTILO AFICHE) --- */
     .features-grid {
       display: grid;
@@ -533,113 +684,6 @@
     .prep-list li { margin-bottom: 16px; display: flex; align-items: flex-start; font-size: 1.05rem; color: var(--texto); line-height: 1.5; }
     .prep-list li::before { content: "✔"; color: var(--rojo); font-weight: 900; margin-right: 14px; font-size: 1.1rem; }
 
-    /* --- CUBÍCULO DE DESCARGA DOWNLOADER --- */
-    .dl-card {
-      background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--azul-noche) 100%);
-      color: var(--blanco);
-      border-radius: 24px;
-      padding: 32px 28px;
-      border: 1px solid rgba(245, 184, 46, 0.35);
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .dl-code-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1.5px dashed var(--dorado);
-      border-radius: 20px;
-      padding: 24px;
-      text-align: center;
-    }
-    .dl-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--dorado-claro);
-      margin-bottom: 8px;
-    }
-    .dl-code-number {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 5vw, 3.1rem);
-      font-weight: 900;
-      color: var(--dorado);
-      letter-spacing: 3px;
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
-    .dl-url-pill {
-      display: inline-block;
-      background: rgba(6, 13, 28, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--blanco);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      word-break: break-all;
-    }
-    .dl-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-    .dl-btn-copy {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--blanco);
-      border: 1px solid rgba(245, 184, 46, 0.5);
-      padding: 10px 18px;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .dl-btn-copy:hover {
-      background: rgba(255, 255, 255, 0.22);
-      border-color: var(--dorado);
-      color: var(--dorado-claro);
-    }
-    .dl-steps h3 {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      color: var(--blanco);
-      margin-bottom: 14px;
-    }
-    .dl-steps-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .dl-steps-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.88);
-      line-height: 1.45;
-    }
-    .dl-step-num {
-      min-width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--rojo);
-      color: var(--blanco);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.82rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-
     /* --- VISOR PDF --- */
     .pdf-card {
       background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--azul-noche) 100%);
@@ -786,13 +830,16 @@
       line-height: 1.5;
     }
 
+    @media (max-width: 900px) {
+      .downloader-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
       .hardware-showcase { flex-direction: column; text-align: center; }
       .logo-frame { width: 120px; height: 120px; }
       .solidarity-pill span { display: none; }
-      .dl-card { grid-template-columns: 1fr; padding: 24px 20px; }
       .pdf-frame-wrap { height: 480px; }
     }
   </style>
@@ -807,11 +854,11 @@
   </a>
 
   <ul class="nav-links">
+    <li><a href="#descarga-downloader" id="nav-descarga">Downloader</a></li>
     <li><a href="#ventajas" id="nav-ventajas">Ventajas</a></li>
     <li><a href="#buscador" id="nav-buscador">Buscador</a></li>
-    <li><a href="#descarga" id="nav-descarga">Descarga</a></li>
-    <li><a href="#guia-pdf" id="nav-guia">Guía PDF</a></li>
     <li><a href="#paises" id="nav-paises">169 Países</a></li>
+    <li><a href="#guia-pdf" id="nav-guia">Guía PDF</a></li>
     <li><a href="#faq" id="nav-faq">Preguntas</a></li>
   </ul>
 
@@ -867,7 +914,7 @@
   </p>
 
   <div class="hero-cta-group animate__animated animate__fadeInUp">
-    <a href="#descarga" class="btn-hero" id="btn-instalar">Descargar APK</a>
+    <a href="#descarga-downloader" class="btn-hero" id="btn-instalar">Código Downloader: 4054890</a>
     <a href="#guia-pdf" class="btn-secondary" id="btn-guia">Ver Guía PDF</a>
   </div>
 
@@ -890,6 +937,49 @@
     </div>
   </div>
 </header>
+
+<!-- CUBÍCULO DE DESCARGA DOWNLOADER -->
+<section class="reveal" id="descarga-downloader">
+  <div class="section-head">
+    <h2 id="dl-main-title">Descarga Directa con Downloader</h2>
+    <p id="dl-main-desc">Instala al-alam TV en tu Google TV, TV Box o dispositivo compatible usando el código o el enlace directo.</p>
+    <div class="bar"></div>
+  </div>
+
+  <div class="downloader-cubicle">
+    <div class="downloader-grid">
+      <div>
+        <div class="code-box">
+          <span class="code-label" id="dl-code-label">Código de Downloader</span>
+          <div class="code-value-row">
+            <span class="code-number" id="downloaderCode">4054890</span>
+            <button type="button" class="copy-code-btn" id="copyCodeBtn" onclick="copyDownloaderCode()">Copiar código</button>
+          </div>
+        </div>
+
+        <div class="direct-url-box">
+          <span class="code-label" id="dl-url-label" style="margin-bottom:0;">Enlace directo:</span>
+          <code id="downloaderUrlText">http://aftv.news/4054890</code>
+        </div>
+
+        <div class="downloader-cta-row">
+          <a href="http://aftv.news/4054890" target="_blank" rel="noopener" class="dl-btn-red" id="dl-open-link">Abrir http://aftv.news/4054890</a>
+          <a href="https://wa.me/573238383034" target="_blank" rel="noopener" class="dl-btn-outline" id="dl-support-btn">Pedir ayuda por WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="downloader-steps">
+        <h3 id="dl-steps-title">Cómo instalar en tu TV</h3>
+        <ol>
+          <li id="dl-step-1">Abre la app <b>Downloader</b> en tu TV Box o Google TV.</li>
+          <li id="dl-step-2">Escribe el código <b>4054890</b> o el enlace <b>http://aftv.news/4054890</b> y pulsa <b>Go</b>.</li>
+          <li id="dl-step-3">Espera la descarga del instalador y confirma la instalación en pantalla.</li>
+          <li id="dl-step-4">Si necesitas asistencia o configuración, contáctame por WhatsApp.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- 4 PILARES DE LA APP -->
 <section class="reveal" id="ventajas">
@@ -1015,37 +1105,6 @@
       <li id="prep-4" style="color: var(--rojo); font-weight: bold;"><span id="prep-4-text">Instalamos y configuramos dispositivos certificados con Google TV, TV Box seleccionados y teléfonos Android.</span></li>
     </ul>
     <p style="margin-top:20px; font-style:italic; text-align:center; color: var(--azul-noche); font-weight: 600;" id="prep-footer">¡Con esto podré dejar tu equipo listo en minutos!</p>
-  </div>
-</section>
-
-<!-- CUBÍCULO DE DESCARGA DOWNLOADER -->
-<section class="reveal" id="descarga">
-  <div class="section-head">
-    <h2 id="dl-title">Descarga Directa con Downloader</h2>
-    <p id="dl-desc">Ingresa el código en la app Downloader o abre el enlace directo en tu dispositivo Android / Google TV.</p>
-    <div class="bar"></div>
-  </div>
-
-  <div class="dl-card">
-    <div class="dl-code-box">
-      <span class="dl-label" id="dl-code-label">Código Downloader</span>
-      <div class="dl-code-number">9226601</div>
-      <div class="dl-url-pill">http://aftv.news/9226601</div>
-
-      <div class="dl-actions">
-        <button type="button" class="dl-btn-copy" id="dl-copy-btn" onclick="copyDownloaderCode()">Copiar código</button>
-        <a href="http://aftv.news/9226601" target="_blank" rel="noopener" class="pdf-btn-primary" id="dl-open-link">Abrir enlace directo</a>
-      </div>
-    </div>
-
-    <div class="dl-steps">
-      <h3 id="dl-steps-title">Cómo instalarlo en tu TV</h3>
-      <ol class="dl-steps-list">
-        <li><span class="dl-step-num">1</span><span id="dl-s1">Abre la aplicación <b>Downloader</b> en tu TV Box o Google TV.</span></li>
-        <li><span class="dl-step-num">2</span><span id="dl-s2">Escribe el código <b>9226601</b> o el enlace <b>http://aftv.news/9226601</b> y selecciona <b>Go</b>.</span></li>
-        <li><span class="dl-step-num">3</span><span id="dl-s3">Permite instalar desde fuentes desconocidas si el sistema lo solicita e instala <b>al-alam TV</b>.</span></li>
-      </ol>
-    </div>
   </div>
 </section>
 
@@ -1178,16 +1237,17 @@
       hTitle: "¡Lleva <span class='highlight'>al-alam TV</span> a tu TV Box y teléfono Android!",
       hSub: "Televisión en directo, a tu manera.",
       hero: "Accede a <b>169 países</b> y <b>más de 11.000 canales internacionales</b>, deportes en vivo y toda la Liga Árabe en <b>FULL HD</b> con arranque ultra rápido mediante caché integrada.",
-      inst: "Descargar APK", exp: "Ver Guía PDF",
-      navDescarga: "Descarga", navGuia: "Guía PDF",
+      inst: "Código Downloader: 4054890", exp: "Ver Guía PDF",
+      navDescarga: "Downloader", navGuia: "Guía PDF",
       dlTitle: "Descarga Directa con Downloader",
-      dlDesc: "Ingresa el código en la app Downloader o abre el enlace directo en tu dispositivo Android / Google TV.",
-      dlCodeLabel: "Código Downloader",
-      dlCopy: "Copiar código", dlCopied: "¡Código copiado!", dlOpen: "Abrir enlace directo",
-      dlStepsTitle: "Cómo instalarlo en tu TV",
-      dlS1: "Abre la aplicación <b>Downloader</b> en tu TV Box o Google TV.",
-      dlS2: "Escribe el código <b>9226601</b> o el enlace <b>http://aftv.news/9226601</b> y selecciona <b>Go</b>.",
-      dlS3: "Permite instalar desde fuentes desconocidas si el sistema lo solicita e instala <b>al-alam TV</b>.",
+      dlDesc: "Instala al-alam TV en tu Google TV, TV Box o dispositivo compatible usando el código o el enlace directo.",
+      dlCodeLabel: "Código de Downloader", dlCopy: "Copiar código", dlCopied: "¡Copiado!",
+      dlUrlLabel: "Enlace directo:", dlOpen: "Abrir http://aftv.news/4054890", dlSupport: "Pedir ayuda por WhatsApp",
+      dlStepsTitle: "Cómo instalar en tu TV",
+      dlS1: "Abre la app <b>Downloader</b> en tu TV Box o Google TV.",
+      dlS2: "Escribe el código <b>4054890</b> o el enlace <b>http://aftv.news/4054890</b> y pulsa <b>Go</b>.",
+      dlS3: "Espera la descarga del instalador y confirma la instalación en pantalla.",
+      dlS4: "Si necesitas asistencia o configuración, contáctame por WhatsApp.",
       pdfTitle: "Guía de Acceso y Funciones (PDF)",
       pdfDesc: "Consulta las instrucciones para tener el servicio y revisa el detalle completo de sus funciones.",
       pdfOpen: "Abrir en pestaña nueva", pdfDown: "Descargar PDF",
@@ -1221,16 +1281,17 @@
       hTitle: "احصل على <span class='highlight'>al-alam TV</span> على TV Box وهاتف أندرويد!",
       hSub: "بث تلفزيوني مباشر، على طريقتك.",
       hero: "شاهد <b>169 دولة</b> و<b>أكثر من 11,000 قناة دولية</b>، ورياضة مباشرة ومحتوى الدوري العربي بجودة <b>FULL HD</b> مع تشغيل فائق السرعة بفضل الذاكرة المؤقتة.",
-      inst: "تحميل APK", exp: "عرض دليل PDF",
-      navDescarga: "التحميل", navGuia: "دليل PDF",
+      inst: "كود Downloader: 4054890", exp: "عرض دليل PDF",
+      navDescarga: "Downloader", navGuia: "دليل PDF",
       dlTitle: "تحميل مباشر عبر Downloader",
-      dlDesc: "أدخل الرمز في تطبيق Downloader أو افتح الرابط المباشر على جهاز Android / Google TV.",
-      dlCodeLabel: "رمز Downloader",
-      dlCopy: "نسخ الرمز", dlCopied: "تم نسخ الرمز!", dlOpen: "فتح الرابط المباشر",
+      dlDesc: "ثبّت al-alam TV على Google TV أو TV Box أو الأجهزة المتوافقة باستخدام الكود أو الرابط المباشر.",
+      dlCodeLabel: "كود Downloader", dlCopy: "نسخ الكود", dlCopied: "تم النسخ!",
+      dlUrlLabel: "الرابط المباشر:", dlOpen: "فتح http://aftv.news/4054890", dlSupport: "طلب المساعدة عبر واتساب",
       dlStepsTitle: "طريقة التثبيت على التلفاز",
       dlS1: "افتح تطبيق <b>Downloader</b> على جهاز TV Box أو Google TV.",
-      dlS2: "اكتب الرمز <b>9226601</b> أو الرابط <b>http://aftv.news/9226601</b> واضغط <b>Go</b>.",
-      dlS3: "اسمح بالتثبيت من مصادر غير معروفة إذا طلب النظام ثم ثبّت <b>al-alam TV</b>.",
+      dlS2: "أدخل الكود <b>4054890</b> أو الرابط <b>http://aftv.news/4054890</b> واضغط <b>Go</b>.",
+      dlS3: "انتظر اكتمال تحميل ملف التثبيت ثم أكد التثبيت على الشاشة.",
+      dlS4: "إذا احتجت إلى مساعدة أو إعداد، تواصل معي عبر واتساب.",
       pdfTitle: "دليل الوصول والمزايا (PDF)",
       pdfDesc: "اطلع على تعليمات الحصول على الخدمة واستعرض التفاصيل الكاملة لمزايا التطبيق.",
       pdfOpen: "فتح في تبويب جديد", pdfDown: "تحميل PDF",
@@ -1264,16 +1325,17 @@
       hTitle: "<span class='highlight'>al-alam TV</span>'yi TV Box ve Android telefonunuza taşıyın!",
       hSub: "Canlı televizyon, sizin tarzınızda.",
       hero: "Entegre önbellek ile ultra hızlı açılış sayesinde <b>169 ülke</b>, <b>11.000'den fazla uluslararası kanal</b>, canlı spor ve Arap Ligi içeriklerine <b>FULL HD</b> erişin.",
-      inst: "APK İndir", exp: "PDF Rehberi Gör",
-      navDescarga: "İndir", navGuia: "PDF Rehber",
+      inst: "Downloader Kodu: 4054890", exp: "PDF Rehberi Gör",
+      navDescarga: "Downloader", navGuia: "PDF Rehber",
       dlTitle: "Downloader ile Doğrudan İndirme",
-      dlDesc: "Kodu Downloader uygulamasına girin veya doğrudan bağlantıyı Android / Google TV cihazınızda açın.",
-      dlCodeLabel: "Downloader Kodu",
-      dlCopy: "Kodu kopyala", dlCopied: "Kod kopyalandı!", dlOpen: "Doğrudan bağlantıyı aç",
-      dlStepsTitle: "TV'ye nasıl kurulur",
+      dlDesc: "Kodu veya doğrudan bağlantıyı kullanarak al-alam TV'yi Google TV, TV Box veya uyumlu cihazınıza kurun.",
+      dlCodeLabel: "Downloader Kodu", dlCopy: "Kodu kopyala", dlCopied: "Kopyalandı!",
+      dlUrlLabel: "Doğrudan bağlantı:", dlOpen: "http://aftv.news/4054890 aç", dlSupport: "WhatsApp'tan destek iste",
+      dlStepsTitle: "TV'ye nasıl kurulur?",
       dlS1: "TV Box veya Google TV cihazınızda <b>Downloader</b> uygulamasını açın.",
-      dlS2: "<b>9226601</b> kodunu veya <b>http://aftv.news/9226601</b> bağlantısını yazıp <b>Go</b> seçin.",
-      dlS3: "Sistem isterse bilinmeyen kaynaklardan yüklemeye izin verin ve <b>al-alam TV</b>'yi kurun.",
+      dlS2: "<b>4054890</b> kodunu veya <b>http://aftv.news/4054890</b> bağlantısını yazıp <b>Go</b>'ya basın.",
+      dlS3: "İndirmenin tamamlanmasını bekleyin ve ekrandaki kurulumu onaylayın.",
+      dlS4: "Yardıma veya yapılandırmaya ihtiyacınız olursa WhatsApp'tan bana yazın.",
       pdfTitle: "Erişim ve Özellikler Rehberi (PDF)",
       pdfDesc: "Hizmeti edinme talimatlarını inceleyin ve özelliklerin tam detayına göz atın.",
       pdfOpen: "Yeni sekmede aç", pdfDown: "PDF İndir",
@@ -1307,16 +1369,17 @@
       hTitle: "Leve o <span class='highlight'>al-alam TV</span> para sua TV Box e celular Android!",
       hSub: "Televisão ao vivo, do seu jeito.",
       hero: "Acesse <b>169 países</b> e <b>mais de 11.000 canais internacionais</b>, esportes ao vivo e toda a Liga Árabe em <b>FULL HD</b> com inicialização ultra rápida via cache integrado.",
-      inst: "Baixar APK", exp: "Ver Guia PDF",
-      navDescarga: "Download", navGuia: "Guia PDF",
+      inst: "Código Downloader: 4054890", exp: "Ver Guia PDF",
+      navDescarga: "Downloader", navGuia: "Guia PDF",
       dlTitle: "Download Direto com Downloader",
-      dlDesc: "Digite o código no app Downloader ou abra o link direto no seu dispositivo Android / Google TV.",
-      dlCodeLabel: "Código Downloader",
-      dlCopy: "Copiar código", dlCopied: "Código copiado!", dlOpen: "Abrir link direto",
+      dlDesc: "Instale o al-alam TV na sua Google TV, TV Box ou aparelho compatível usando o código ou o link direto.",
+      dlCodeLabel: "Código do Downloader", dlCopy: "Copiar código", dlCopied: "Copiado!",
+      dlUrlLabel: "Link direto:", dlOpen: "Abrir http://aftv.news/4054890", dlSupport: "Pedir ajuda no WhatsApp",
       dlStepsTitle: "Como instalar na sua TV",
-      dlS1: "Abra o aplicativo <b>Downloader</b> na sua TV Box ou Google TV.",
-      dlS2: "Digite o código <b>9226601</b> ou o link <b>http://aftv.news/9226601</b> e toque em <b>Go</b>.",
-      dlS3: "Permita instalar de fontes desconhecidas se o sistema solicitar e instale o <b>al-alam TV</b>.",
+      dlS1: "Abra o app <b>Downloader</b> na sua TV Box ou Google TV.",
+      dlS2: "Digite o código <b>4054890</b> ou o link <b>http://aftv.news/4054890</b> e toque em <b>Go</b>.",
+      dlS3: "Aguarde o download do instalador e confirme a instalação na tela.",
+      dlS4: "Se precisar de ajuda ou configuração, fale comigo no WhatsApp.",
       pdfTitle: "Guia de Acesso e Funções (PDF)",
       pdfDesc: "Consulte as instruções para ter o serviço e veja os detalhes completos das funções.",
       pdfOpen: "Abrir em nova aba", pdfDown: "Baixar PDF",
@@ -1346,23 +1409,33 @@
     }
   };
 
-  window.dlCopyDefaultText = "Copiar código";
-  window.dlCopiedText = "¡Código copiado!";
+  let currentLang = 'es';
 
   function copyDownloaderCode() {
-    const code = "9226601";
-    const btn = document.getElementById("dl-copy-btn");
+    const code = document.getElementById('downloaderCode').innerText.trim();
+    const btn = document.getElementById('copyCodeBtn');
+    const copiedLabel = translations[currentLang].dlCopied;
+    const defaultLabel = translations[currentLang].dlCopy;
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).catch(() => {});
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerText = copiedLabel;
+        setTimeout(() => { btn.innerText = defaultLabel; }, 1800);
+      });
+    } else {
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      btn.innerText = copiedLabel;
+      setTimeout(() => { btn.innerText = defaultLabel; }, 1800);
     }
-    btn.innerText = window.dlCopiedText;
-    setTimeout(() => {
-      btn.innerText = window.dlCopyDefaultText;
-    }, 2000);
   }
 
   function changeLanguage(lang) {
+    currentLang = lang;
     const t = translations[lang];
     document.getElementById('load-text').innerText = t.load;
     document.getElementById('hero-badge').innerText = t.badge;
@@ -1374,17 +1447,18 @@
     document.getElementById('nav-descarga').innerText = t.navDescarga;
     document.getElementById('nav-guia').innerText = t.navGuia;
 
-    document.getElementById('dl-title').innerText = t.dlTitle;
-    document.getElementById('dl-desc').innerText = t.dlDesc;
+    document.getElementById('dl-main-title').innerText = t.dlTitle;
+    document.getElementById('dl-main-desc').innerText = t.dlDesc;
     document.getElementById('dl-code-label').innerText = t.dlCodeLabel;
-    document.getElementById('dl-copy-btn').innerText = t.dlCopy;
+    document.getElementById('copyCodeBtn').innerText = t.dlCopy;
+    document.getElementById('dl-url-label').innerText = t.dlUrlLabel;
     document.getElementById('dl-open-link').innerText = t.dlOpen;
+    document.getElementById('dl-support-btn').innerText = t.dlSupport;
     document.getElementById('dl-steps-title').innerText = t.dlStepsTitle;
-    document.getElementById('dl-s1').innerHTML = t.dlS1;
-    document.getElementById('dl-s2').innerHTML = t.dlS2;
-    document.getElementById('dl-s3').innerHTML = t.dlS3;
-    window.dlCopyDefaultText = t.dlCopy;
-    window.dlCopiedText = t.dlCopied;
+    document.getElementById('dl-step-1').innerHTML = t.dlS1;
+    document.getElementById('dl-step-2').innerHTML = t.dlS2;
+    document.getElementById('dl-step-3').innerHTML = t.dlS3;
+    document.getElementById('dl-step-4').innerHTML = t.dlS4;
 
     document.getElementById('pdf-title').innerText = t.pdfTitle;
     document.getElementById('pdf-desc').innerText = t.pdfDesc;
