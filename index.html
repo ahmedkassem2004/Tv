@@ -879,83 +879,111 @@
       color: var(--muted);
     }
 
-    /* --- TV SHOWCASE --- */
+    /* --- TV SHOWCASE (2 TVs LADO A LADO) --- */
     .tv-bento {
       background-color: var(--superficie);
       border-radius: var(--radius-lg);
       padding: clamp(18px, 3.5vw, 34px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      display: flex;
+      flex-direction: column;
       gap: 24px;
-      align-items: center;
     }
 
-    .modern-tv {
+    .tv-dual-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+      align-items: start;
+    }
+
+    .tv-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tv-frame-card {
       width: 100%;
       aspect-ratio: 16 / 9;
-      background-color: var(--tinta);
+      background-color: #ffffff;
       border-radius: var(--radius-md);
       overflow: hidden;
-      position: relative;
+      border: 1px solid #e2e8f0;
       padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .modern-tv img {
+    .tv-frame-card img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
+      object-fit: contain;
       display: block;
     }
 
-    .tv-live-badge {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      background-color: var(--rojo);
-      color: #ffffff;
-      font-size: 0.72rem;
+    .tv-unit-caption {
+      text-align: center;
+    }
+
+    .tv-unit-caption strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
       font-weight: 800;
-      padding: 5px 11px;
-      border-radius: 6px;
-      letter-spacing: 0.6px;
+      color: var(--tinta);
+    }
+
+    .tv-unit-caption span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .hardware-showcase {
       background-color: var(--fondo);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 20px 24px;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
     }
 
     .hardware-icon {
-      width: 52px;
-      height: 52px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background-color: var(--tinta);
       color: var(--dorado);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .hardware-icon svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       fill: currentColor;
+    }
+
+    .hardware-text {
+      flex: 1;
+      min-width: 240px;
     }
 
     .hardware-showcase h4 {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: var(--tinta);
       font-weight: 800;
+      margin-bottom: 2px;
     }
 
     .hardware-showcase p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
@@ -1386,10 +1414,6 @@
         padding: 10px 14px;
         border-radius: 10px;
       }
-
-      .tv-bento {
-        grid-template-columns: 1fr;
-      }
     }
 
     @media (max-width: 860px) {
@@ -1413,7 +1437,8 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .downloader-grid {
+      .downloader-grid,
+      .tv-dual-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1737,25 +1762,45 @@
     </div>
   </section>
 
-  <!-- TV SHOWCASE -->
+  <!-- TV SHOWCASE: 2 TVS LADO A LADO -->
   <section>
     <div class="section-head">
-      <span class="section-kicker">Pantalla grande</span>
+      <span class="section-kicker">Pantalla grande · Interfaz oficial</span>
       <h2 id="tv-title">Experiencia Visual en Alta Resolución</h2>
+      <p id="tv-subtitle">Explora las vistas principales de al-alam TV: guía de programación por países y marcadores deportivos en tiempo real.</p>
     </div>
 
     <div class="tv-bento">
-      <div class="modern-tv">
-        <span class="tv-live-badge">● EN VIVO · FULL HD</span>
-        <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%2Fid%2FOIP.0yV0yYQLUolotKzbFslg7QHaEK%3Fpid%3DApi&f=1&ipt=9c8719bfaab708a3b9d3cd68cb771342bd2a6bdd19f9a8af45cd2dfb1818e2f9&ipo=images" alt="Al Jazeera Live" onerror="this.src='1000311207.jpg'">
+      <div class="tv-dual-grid">
+        <div class="tv-unit">
+          <div class="tv-frame-card">
+            <img src="1000315754.png" alt="Televisor mostrando la guía de programación y países de al-alam TV">
+          </div>
+          <div class="tv-unit-caption">
+            <strong id="gui-tv1-t">Guía de Programación y 168 Países</strong>
+            <span id="gui-tv1-d">Navegación por países, categorías, favoritos y buscador rápido en pantalla grande.</span>
+          </div>
+        </div>
+
+        <div class="tv-unit">
+          <div class="tv-frame-card">
+            <img src="1000315753.png" alt="Televisor mostrando la sección Al Alam Sports con marcadores en vivo">
+          </div>
+          <div class="tv-unit-caption">
+            <strong id="gui-tv2-t">Al Alam Sports en Tiempo Real</strong>
+            <span id="gui-tv2-d">Marcadores en directo, posesión, tiros a puerta y eventos de ligas internacionales.</span>
+          </div>
+        </div>
       </div>
 
       <div class="hardware-showcase">
         <div class="hardware-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14zM7 10h2v7H7zm4-3h2v10h-2zm4 5h2v5h-2z"/></svg>
         </div>
-        <h4 id="hw-title">Compatible con Onn Streaming Stick, TV Box y Android</h4>
-        <p id="hw-desc">Optimizado para dispositivos certificados con Google TV y equipos seleccionados para máximo rendimiento.</p>
+        <div class="hardware-text">
+          <h4 id="hw-title">Compatible con Onn Streaming Stick, TV Box y Android</h4>
+          <p id="hw-desc">Optimizado para dispositivos certificados con Google TV y equipos seleccionados para máximo rendimiento.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -2040,6 +2085,11 @@
       dz:"Argelia", sa:"Arabia Saudí", bh:"Baréin", km:"Comoras", dj:"Yibuti", eg:"Egipto", ae:"E. Árabes", iq:"Irak", jo:"Jordania", kw:"Kuwait", lb:"Líbano", ly:"Libia", ma:"Marruecos", mr:"Mauritania", om:"Omán", ps:"Palestina", qa:"Catar", so:"Somalia", sd:"Sudán", sy:"Siria", tn:"Túnez", ye:"Yemen",
       esp:"España", tur:"Turquía", bra:"Brasil", fra:"Francia", ale:"Alemania", ita:"Italia", chi:"China", jap:"Japón", col:"Colombia",
       tv: "Experiencia Visual en Alta Resolución",
+      tvSub: "Explora las vistas principales de al-alam TV: guía de programación por países y marcadores deportivos en tiempo real.",
+      guiTv1T: "Guía de Programación y 168 Países",
+      guiTv1D: "Navegación por países, categorías, favoritos y buscador rápido en pantalla grande.",
+      guiTv2T: "Al Alam Sports en Tiempo Real",
+      guiTv2D: "Marcadores en directo, posesión, tiros a puerta y eventos de ligas internacionales.",
       hwT: "Compatible con Onn Streaming Stick, TV Box y Android", hwD: "Optimizado para dispositivos certificados con Google TV y equipos seleccionados para máximo rendimiento.",
       sT: "¿Buscas un canal en específico?", sD: "Escribe el nombre del canal o código de país para verificar disponibilidad en el catálogo.", sP: "Ej: Al Jazeera, Real Madrid TV, Caracol, CNN...", sR: "✅ ¡Disponible en el catálogo!",
       sNotFound: "Sin coincidencias exactas en el índice actual. Consúltalo por WhatsApp.",
@@ -2123,6 +2173,11 @@
       dz:"الجزائر", sa:"السعودية", bh:"البحرين", km:"جزر القمر", dj:"جيبوتي", eg:"مصر", ae:"الإمارات", iq:"العراق", jo:"الأردن", kw:"الكويت", lb:"لبنان", ly:"ليبيا", ma:"المغرب", mr:"موريتانيا", om:"عمان", ps:"فلسطين", qa:"قطر", so:"الصومال", sd:"السودان", sy:"سوريا", tn:"تونس", ye:"اليمن",
       esp:"إسبانيا", tur:"تركيا", bra:"البرازيل", fra:"فرنسا", ale:"ألمانيا", ita:"إيطاليا", chi:"الصين", jap:"اليابان", col:"كولومبيا",
       tv: "تجربة بصرية عالية الدقة",
+      tvSub: "استكشف الواجهات الرئيسية لتطبيق al-alam TV: دليل القنوات حسب الدول والنتائج الرياضية المباشرة.",
+      guiTv1T: "دليل البرامج و168 دولة",
+      guiTv1D: "تصفح حسب الدول والفئات والمفضلة مع بحث سريع على الشاشة الكبيرة.",
+      guiTv2T: "Al Alam Sports مباشرة",
+      guiTv2D: "نتائج المباريات لحظة بلحظة وإحصائيات الاستحواذ والتسديدات.",
       hwT: "متوافق مع Onn Streaming Stick و TV Box وأندرويد", hwD: "محسن للأجهزة المعتمدة بنظام Google TV لأداء أقصى.",
       sT: "هل تبحث عن قناة معينة؟", sD: "اكتب اسم القناة أو رمز الدولة للتحقق من التوفر.", sP: "مثال: الجزيرة، العربية، بي إن سبورت...", sR: "✅ متوفر في الكتالوج!",
       sNotFound: "لا توجد نتائج مطابقة حالياً. يمكنك الاستفسار عبر واتساب.",
@@ -2206,6 +2261,11 @@
       dz:"Cezayir", sa:"Suudi Arabistan", bh:"Bahreyn", km:"Komorlar", dj:"Cibuti", eg:"Mısır", ae:"B.A.E.", iq:"Irak", jo:"Ürdün", kw:"Kuveyt", lb:"Lübnan", ly:"Libya", ma:"Fas", mr:"Moritanya", om:"Umman", ps:"Filistin", qa:"Katar", so:"Somali", sd:"Sudan", sy:"Suriye", tn:"Tunus", ye:"Yemen",
       esp:"İspanya", tur:"Türkiye", bra:"Brezilya", fra:"Fransa", ale:"Almanya", ita:"İtalya", chi:"Çin", jap:"Japonya", col:"Kolombiya",
       tv: "Yüksek Çözünürlüklü Görsel Deneyim",
+      tvSub: "al-alam TV'nin ana ekranlarını keşfedin: ülkelere göre yayın akışı ve canlı spor skorları.",
+      guiTv1T: "Yayın Akışı ve 168 Ülke",
+      guiTv1D: "Büyük ekranda ülkeler, kategoriler, favoriler ve hızlı arama.",
+      guiTv2T: "Canlı Al Alam Sports",
+      guiTv2D: "Anlık maç skorları, topa sahip olma ve uluslararası lig etkinlikleri.",
       hwT: "Onn Streaming Stick, TV Box ve Android ile uyumlu", hwD: "Maksimum performans için Google TV sertifikalı cihazlarla optimize edilmiştir.",
       sT: "Özel bir kanal mı arıyorsunuz?", sD: "Katalogda kontrol etmek için kanal adı veya ülke kodu yazın.", sP: "Örn: Al Jazeera, TRT Spor, CNN...", sR: "✅ Katalogda mevcut!",
       sNotFound: "Mevcut listede tam eşleşme bulunamadı. WhatsApp'tan sorabilirsiniz.",
@@ -2286,9 +2346,14 @@
       q1: "Preciso de antena parabólica?", a1: "Não, você só precisa de internet. Nosso aplicativo organiza e reproduz os sinais via IPTV sem cabos externos.",
       q2: "Em quais dispositivos funciona?", a2: "Funciona em TV Box, Onn Google TV Stick e celulares Android.",
       q3: "Por que a lista de canais abre tão rápido?", a3: "Após a primeira sincronização, o al-alam TV salva o catálogo processado em cache local para aberturas quase instantâneas.",
-      dz:"Argélia", sa:"Arábia Saudita", bh:"Bahrein", km:"Comores", dj:"Djibuti", eg:"Egito", ae:"E. Árabes", iq:"Iraque", jo:"Jordânia", kw:"Kuwait", lb:"Líbano", ly:"Líbia", ma:"Marrocos", mr:"Mauritania", om:"Omã", ps:"Palestina", qa:"Catar", so:"Somália", sd:"Sudão", sy:"Síria", tn:"Tunísia", ye:"Iêmen",
+      dz:"Argélia", sa:"Arábia Saudita", bh:"Bahrein", km:"Comores", dj:"Djibuti", eg:"Egito", ae:"E. Árabes", iq:"Iraque", jo:"Jordânia", kw:"Kuwait", lb:"Líbano", ly:"Líbia", ma:"Marrocos", mr:"Mauritânia", om:"Omã", ps:"Palestina", qa:"Catar", so:"Somália", sd:"Sudão", sy:"Síria", tn:"Tunísia", ye:"Iêmen",
       esp:"Espanha", tur:"Turquia", bra:"Brasil", fra:"França", ale:"Alemanha", ita:"Itália", chi:"China", jap:"Japão", col:"Colômbia",
       tv: "Experiência Visual em Alta Resolução",
+      tvSub: "Explore as telas principais do al-alam TV: guia de programação por países e placares esportivos em tempo real.",
+      guiTv1T: "Guia de Programação e 168 Países",
+      guiTv1D: "Navegação por países, categorias, favoritos e busca rápida na tela grande.",
+      guiTv2T: "Al Alam Sports em Tempo Real",
+      guiTv2D: "Placares ao vivo, posse de bola, chutes a gol e eventos de ligas internacionais.",
       hwT: "Compatível com Onn Streaming Stick, TV Box e Android", hwD: "Otimizado para dispositivos certificados com Google TV para máximo desempenho.",
       sT: "Procura um canal específico?", sD: "Digite o nome do canal ou código do país para verificar no catálogo.", sP: "Ex: Al Jazeera, Globo, CNN...", sR: "✅ Disponível no catálogo!",
       sNotFound: "Nenhuma correspondência exata na lista atual. Consulte pelo WhatsApp.",
@@ -2674,6 +2739,11 @@
     document.getElementById('title-mundial').innerText = t.tMun;
     document.getElementById('faq-title').innerText = t.faqT;
     document.getElementById('tv-title').innerText = t.tv;
+    document.getElementById('tv-subtitle').innerText = t.tvSub;
+    document.getElementById('gui-tv1-t').innerText = t.guiTv1T;
+    document.getElementById('gui-tv1-d').innerText = t.guiTv1D;
+    document.getElementById('gui-tv2-t').innerText = t.guiTv2T;
+    document.getElementById('gui-tv2-d').innerText = t.guiTv2D;
     document.getElementById('hw-title').innerText = t.hwT;
     document.getElementById('hw-desc').innerText = t.hwD;
     document.getElementById('q1').innerText = t.q1; document.getElementById('a1').innerText = t.a1;
