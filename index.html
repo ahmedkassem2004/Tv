@@ -987,6 +987,74 @@
       color: var(--muted);
     }
 
+    /* --- DISPOSITIVOS RECOMENDADOS --- */
+    .devices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .device-card {
+      background-color: var(--superficie);
+      border-radius: var(--radius-lg);
+      padding: clamp(20px, 3vw, 28px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.18s ease;
+    }
+
+    .device-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .device-img-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #ffffff;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .device-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .device-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: var(--rojo-tint);
+      color: var(--rojo);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .device-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--tinta);
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    .device-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
     /* --- BUSCADOR --- */
     .search-wrapper {
       background-color: var(--superficie);
@@ -1336,7 +1404,7 @@
     footer {
       background-color: var(--tinta);
       color: #e2e8f0;
-      padding: 44px 0 32px;
+      padding: 44px 0 84px;
       margin-top: 24px;
       text-align: center;
     }
@@ -1385,6 +1453,10 @@
     html[dir="rtl"] .downloader-steps ol {
       padding-left: 0;
       padding-right: 20px;
+    }
+
+    html[dir="rtl"] .device-tag {
+      align-self: flex-end;
     }
 
     /* --- RESPONSIVE --- */
@@ -1438,7 +1510,8 @@
       }
 
       .downloader-grid,
-      .tv-dual-grid {
+      .tv-dual-grid,
+      .devices-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -1494,6 +1567,7 @@
     <li><a href="#iniciar-sesion" id="nav-login" onclick="closeMenu()">Iniciar sesión</a></li>
     <li><a href="#descarga-downloader" id="nav-descarga" onclick="closeMenu()">Downloader</a></li>
     <li><a href="#ventajas" id="nav-ventajas" onclick="closeMenu()">Ventajas</a></li>
+    <li><a href="#dispositivos-recomendados" id="nav-dispositivos" onclick="closeMenu()">Dispositivos</a></li>
     <li><a href="#buscador" id="nav-buscador" onclick="closeMenu()">Buscador</a></li>
     <li><a href="#paises" id="nav-paises" onclick="closeMenu()">169 Países</a></li>
     <li><a href="#guia-pdf" id="nav-guia" onclick="closeMenu()">Guía PDF</a></li>
@@ -1805,6 +1879,39 @@
     </div>
   </section>
 
+  <!-- DISPOSITIVOS RECOMENDADOS -->
+  <section id="dispositivos-recomendados">
+    <div class="section-head">
+      <span class="section-kicker">Hardware sugerido</span>
+      <h2 id="dev-main-title">Dispositivos Recomendados</h2>
+      <p id="dev-main-desc">Equipos ideales para aprovechar al máximo la interfaz, el control remoto y la reproducción fluida de al-alam TV.</p>
+    </div>
+
+    <div class="devices-grid">
+      <article class="device-card">
+        <div class="device-img-box">
+          <img src="IMG_195d692d-3586-4e0b-929c-21de09ff5ced.jpg" alt="Smart TV con interfaz Google TV mostrando películas y aplicaciones">
+        </div>
+        <div>
+          <span class="device-tag" id="dev1-tag">Pantalla Google TV</span>
+          <h3 id="dev1-title">Televisores con Google TV</h3>
+          <p id="dev1-desc">Ideales para disfrutar el catálogo completo y la guía de canales en pantalla grande con una interfaz nativa ágil, clara y pensada para control remoto.</p>
+        </div>
+      </article>
+
+      <article class="device-card">
+        <div class="device-img-box">
+          <img src="IMG_96d9a8df-2af5-402b-b540-86566f40bc83.jpg" alt="Onn Google TV Streaming Stick junto a su control remoto blanco y caja">
+        </div>
+        <div>
+          <span class="device-tag" id="dev2-tag">Adaptador HDMI</span>
+          <h3 id="dev2-title">Onn Google TV Streaming Stick</h3>
+          <p id="dev2-desc">Convierte televisores convencionales o Smart TVs lentos en una experiencia moderna con Google TV y control remoto práctico, compacto y fácil de instalar.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
   <!-- BUSCADOR -->
   <section id="buscador">
     <div class="section-head">
@@ -2016,7 +2123,7 @@
       palestineKicker: "Justicia y soberanía",
       palestineClaim: "Palestina Libre",
       inst: "Iniciar sesión / Escanear QR", exp: "Ver Guía PDF",
-      navLogin: "Iniciar sesión", navDescarga: "Downloader", navGuia: "Guía PDF",
+      navLogin: "Iniciar sesión", navDescarga: "Downloader", navDispositivos: "Dispositivos", navGuia: "Guía PDF",
       loginMainTitle: "Iniciar sesión y escanear QR de TV",
       loginMainDesc: "Escribe tu correo y escanea el código QR de la pantalla de tu televisor para iniciar sesión al instante sin escribir IP ni códigos.",
       loginBadge: "● ESCÁNER QR EN VIVO", loginCompat: "Misma red Wi-Fi · Detección automática",
@@ -2061,6 +2168,14 @@
       dlS2Suffix: ") y pulsa <b>Go</b>.",
       dlS3: "Espera la descarga del instalador y confirma la instalación en pantalla.",
       dlS4: "Si necesitas asistencia o configuración, contáctame por WhatsApp.",
+      devMainTitle: "Dispositivos Recomendados",
+      devMainDesc: "Equipos ideales para aprovechar al máximo la interfaz, el control remoto y la reproducción fluida de al-alam TV.",
+      dev1Tag: "Pantalla Google TV",
+      dev1Title: "Televisores con Google TV",
+      dev1Desc: "Ideales para disfrutar el catálogo completo y la guía de canales en pantalla grande con una interfaz nativa ágil, clara y pensada para control remoto.",
+      dev2Tag: "Adaptador HDMI",
+      dev2Title: "Onn Google TV Streaming Stick",
+      dev2Desc: "Convierte televisores convencionales o Smart TVs lentos en una experiencia moderna con Google TV y control remoto práctico, compacto y fácil de instalar.",
       pdfTitle: "Guía de Acceso y Funciones (PDF)",
       pdfDesc: "Consulta las instrucciones para tener el servicio y revisa el detalle completo de sus funciones.",
       pdfOpen: "Abrir en pestaña nueva", pdfDown: "Descargar PDF",
@@ -2104,7 +2219,7 @@
       palestineKicker: "عدالة وسيادة",
       palestineClaim: "فلسطين حرة",
       inst: "تسجيل الدخول / مسح QR", exp: "عرض دليل PDF",
-      navLogin: "تسجيل الدخول", navDescarga: "Downloader", navGuia: "دليل PDF",
+      navLogin: "تسجيل الدخول", navDescarga: "Downloader", navDispositivos: "الأجهزة", navGuia: "دليل PDF",
       loginMainTitle: "تسجيل الدخول ومسح QR للتلفاز",
       loginMainDesc: "أدخل بريدك الإلكتروني وامسح رمز QR على شاشة التلفاز لتسجيل الدخول فوراً دون كتابة عنوان IP.",
       loginBadge: "● ماسح QR مباشر", loginCompat: "نفس شبكة Wi-Fi · تعرف تلقائي",
@@ -2149,6 +2264,14 @@
       dlS2Suffix: ") واضغط <b>Go</b>.",
       dlS3: "انتظر اكتمال تحميل ملف التثبيت ثم أكد التثبيت على الشاشة.",
       dlS4: "إذا احتجت إلى مساعدة أو إعداد، تواصل معي عبر واتساب.",
+      devMainTitle: "الأجهزة الموصى بها",
+      devMainDesc: "أجهزة مثالية للاستفادة القصوى من الواجهة وجهاز التحكم والتشغيل السلس لتطبيق al-alam TV.",
+      dev1Tag: "شاشة Google TV",
+      dev1Title: "أجهزة تلفاز Google TV",
+      dev1Desc: "مثالية لتصفح الكتالوج الكامل ودليل القنوات على شاشة كبيرة بواجهة سلسة وواضحة مخصصة للتحكم عن بعد.",
+      dev2Tag: "محول HDMI",
+      dev2Title: "Onn Google TV Streaming Stick",
+      dev2Desc: "يحول التلفزيونات العادية أو الذكية البطيئة إلى تجربة حديثة بنظام Google TV مع جهاز تحكم عملي وسهل التركيب.",
       pdfTitle: "دليل الوصول والمزايا (PDF)",
       pdfDesc: "اطلع على تعليمات الحصول على الخدمة واستعرض التفاصيل الكاملة لمزايا التطبيق.",
       pdfOpen: "فتح في تبويب جديد", pdfDown: "تحميل PDF",
@@ -2192,7 +2315,7 @@
       palestineKicker: "Adalet ve egemenlik",
       palestineClaim: "Özgür Filistin",
       inst: "Giriş Yap / QR Tara", exp: "PDF Rehberi Gör",
-      navLogin: "Giriş Yap", navDescarga: "Downloader", navGuia: "PDF Rehber",
+      navLogin: "Giriş Yap", navDescarga: "Downloader", navDispositivos: "Cihazlar", navGuia: "PDF Rehber",
       loginMainTitle: "Giriş Yap ve TV QR Kodunu Tara",
       loginMainDesc: "E-postanızı yazın ve IP veya kod yazmadan anında oturum açmak için TV ekranındaki QR kodunu tarayın.",
       loginBadge: "● CANLI QR TARAYICI", loginCompat: "Aynı Wi-Fi ağı · Otomatik algılama",
@@ -2237,6 +2360,14 @@
       dlS2Suffix: " adresine girin) ve <b>Go</b>'ya basın.",
       dlS3: "İndirmenin tamamlanmasını bekleyin ve ekrandaki kurulumu onaylayın.",
       dlS4: "Yardıma veya yapılandırmaya ihtiyacınız olursa WhatsApp'tan bana yazın.",
+      devMainTitle: "Önerilen Cihazlar",
+      devMainDesc: "al-alam TV'nin arayüzünden, kumandasından ve akıcı oynatımından en iyi verimi almak için ideal cihazlar.",
+      dev1Tag: "Google TV Ekranı",
+      dev1Title: "Google TV Televizyonlar",
+      dev1Desc: "Uzaktan kumandaya uygun akıcı ve net yerel arayüzüyle kataloğu ve kanal rehberini büyük ekranda keyifle kullanmak için idealdir.",
+      dev2Tag: "HDMI Adaptörü",
+      dev2Title: "Onn Google TV Streaming Stick",
+      dev2Desc: "Standart veya yavaş Smart TV'leri pratik kumandası, kompakt yapısı ve kolay kurulumuyla modern Google TV deneyimine dönüştürür.",
       pdfTitle: "Erişim ve Özellikler Rehberi (PDF)",
       pdfDesc: "Hizmeti edinme talimatlarını inceleyin ve özelliklerin tam detayına göz atın.",
       pdfOpen: "Yeni sekmede aç", pdfDown: "PDF İndir",
@@ -2280,7 +2411,7 @@
       palestineKicker: "Justiça e soberania",
       palestineClaim: "Palestina Livre",
       inst: "Entrar / Escanear QR", exp: "Ver Guia PDF",
-      navLogin: "Entrar", navDescarga: "Downloader", navGuia: "Guia PDF",
+      navLogin: "Entrar", navDescarga: "Downloader", navDispositivos: "Dispositivos", navGuia: "Guia PDF",
       loginMainTitle: "Entrar e escanear QR da TV",
       loginMainDesc: "Digite seu e-mail e escaneie o QR code na tela da TV para entrar na hora sem digitar IP nem códigos.",
       loginBadge: "● LEITOR QR AO VIVO", loginCompat: "Mesma rede Wi-Fi · Detecção automática",
@@ -2325,6 +2456,14 @@
       dlS2Suffix: ") e toque em <b>Go</b>.",
       dlS3: "Aguarde o download do instalador e confirme a instalação na tela.",
       dlS4: "Se precisar de ajuda ou configuração, fale comigo no WhatsApp.",
+      devMainTitle: "Dispositivos Recomendados",
+      devMainDesc: "Equipamentos ideais para aproveitar ao máximo a interface, o controle remoto e a reprodução fluida do al-alam TV.",
+      dev1Tag: "Tela Google TV",
+      dev1Title: "Televisores com Google TV",
+      dev1Desc: "Ideais para curtir o catálogo completo e o guia de canais na tela grande com interface nativa ágil, clara e pensada para controle remoto.",
+      dev2Tag: "Adaptador HDMI",
+      dev2Title: "Onn Google TV Streaming Stick",
+      dev2Desc: "Transforma televisores comuns ou Smart TVs lentos em uma experiência moderna com Google TV e controle prático, compacto e fácil de instalar.",
       pdfTitle: "Guia de Acesso e Funções (PDF)",
       pdfDesc: "Consulte as instruções para ter o serviço e veja os detalhes completos das funções.",
       pdfOpen: "Abrir em nova aba", pdfDown: "Baixar PDF",
@@ -2676,6 +2815,7 @@
     document.getElementById('btn-guia').innerText = t.exp;
     document.getElementById('nav-login').innerText = t.navLogin;
     document.getElementById('nav-descarga').innerText = t.navDescarga;
+    document.getElementById('nav-dispositivos').innerText = t.navDispositivos;
     document.getElementById('nav-guia').innerText = t.navGuia;
 
     document.getElementById('login-main-title').innerText = t.loginMainTitle;
@@ -2707,6 +2847,15 @@
     document.getElementById('dl-step-3').innerHTML = t.dlS3;
     document.getElementById('dl-step-4').innerHTML = t.dlS4;
     renderVersionDetails();
+
+    document.getElementById('dev-main-title').innerText = t.devMainTitle;
+    document.getElementById('dev-main-desc').innerText = t.devMainDesc;
+    document.getElementById('dev1-tag').innerText = t.dev1Tag;
+    document.getElementById('dev1-title').innerText = t.dev1Title;
+    document.getElementById('dev1-desc').innerText = t.dev1Desc;
+    document.getElementById('dev2-tag').innerText = t.dev2Tag;
+    document.getElementById('dev2-title').innerText = t.dev2Title;
+    document.getElementById('dev2-desc').innerText = t.dev2Desc;
 
     document.getElementById('pdf-title').innerText = t.pdfTitle;
     document.getElementById('pdf-desc').innerText = t.pdfDesc;
