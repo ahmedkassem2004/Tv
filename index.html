@@ -657,9 +657,6 @@
       font-weight: 800;
       font-size: 0.86rem;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       transition: background-color 0.18s ease, opacity 0.18s ease;
     }
 
@@ -667,11 +664,10 @@
       background-color: var(--rojo-dark);
     }
 
-    .copy-code-btn.locked-btn {
+    .copy-code-btn:disabled {
       background-color: #cbd5e1;
       color: #64748b;
       cursor: not-allowed;
-      pointer-events: none;
     }
 
     .login-input {
@@ -705,47 +701,36 @@
       opacity: 0.65;
     }
 
-    .qr-camera-preview {
+    .qr-camera-viewport {
+      display: none;
       position: relative;
       width: 100%;
-      max-width: 560px;
-      aspect-ratio: 4 / 3;
+      max-width: 340px;
+      aspect-ratio: 1;
       margin: 14px auto 0;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
       border-radius: var(--radius-md);
-      background: #0b1220;
+      overflow: hidden;
+      background-color: var(--tinta);
+      border: 3px solid var(--rojo);
     }
 
-    .qr-camera-preview[hidden] {
-      display: none;
-    }
-
-    .qr-camera-preview video {
+    .qr-camera-viewport.active {
       display: block;
+    }
+
+    .qr-camera-viewport video {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .qr-scan-frame {
+    .qr-scan-guide {
       position: absolute;
-      inset: 18%;
-      border: 2px solid rgba(255, 255, 255, 0.95);
+      inset: 16%;
+      border: 2px dashed rgba(255, 255, 255, 0.85);
       border-radius: 14px;
-      box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.28);
       pointer-events: none;
-    }
-
-    .qr-scan-frame::after {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--rojo);
-      box-shadow: 0 0 12px rgba(220, 38, 38, 0.85);
     }
 
     .direct-link-row {
@@ -1547,7 +1532,6 @@
       .hero-cta-group a,
       .downloader-cta-row a,
       .downloader-cta-row button,
-      .downloader-cta-row label,
       .pdf-actions a,
       .copy-code-btn {
         width: 100%;
@@ -1650,7 +1634,7 @@
 
         <div class="hero-cta-group">
           <a href="#iniciar-sesion" class="btn-hero" id="btn-instalar">Iniciar sesión / Escanear QR</a>
-          <a href="#descarga-downloader" class="btn-secondary">Downloader: 8520539 / 5392527</a>
+          <a href="#descarga-downloader" class="btn-secondary">Downloader: 8520539 / 9757998</a>
           <a href="#guia-pdf" class="btn-secondary" id="btn-guia">Ver Guía PDF</a>
         </div>
       </div>
@@ -1695,12 +1679,12 @@
     <div class="section-head">
       <span class="section-kicker">Vinculación instantánea</span>
       <h2 id="login-main-title">Iniciar sesión y escanear QR de TV</h2>
-      <p id="login-main-desc">Escribe tu correo y escanea desde la cámara integrada en esta página el código QR de tu televisor.</p>
+      <p id="login-main-desc">Escribe tu correo y escanea el código QR de la pantalla de tu televisor para iniciar sesión al instante sin escribir IP ni códigos.</p>
     </div>
 
     <div class="downloader-cubicle">
       <div class="cubicle-topbar">
-        <span class="cubicle-tag" id="login-badge">● ESCÁNER QR INTEGRADO</span>
+        <span class="cubicle-tag" id="login-badge">● ESCÁNER QR EN VIVO</span>
         <span class="cubicle-compat" id="login-compat">Misma red Wi-Fi · Detección automática</span>
       </div>
 
@@ -1715,33 +1699,37 @@
           </div>
 
           <div class="qr-scanner-box locked" id="qrScannerBox">
-            <span class="code-label" id="login-qr-label">2. Escanea el código QR del televisor</span>
+            <span class="code-label" id="login-qr-label">2. Escanear código QR del televisor</span>
             <p id="qrLockHint" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">
-              Ingresa tu correo electrónico arriba para habilitar el escáner.
+              Ingresa tu correo electrónico arriba para habilitar la cámara.
             </p>
 
             <div class="downloader-cta-row">
-              <button type="button" class="copy-code-btn locked-btn" id="qrCameraToggleBtn" onclick="toggleQrCamera()" aria-disabled="true" disabled>
-                Iniciar escáner QR
+              <button type="button" class="copy-code-btn" id="startQrScanBtn" onclick="startQrScanner()" disabled>
+                Abrir cámara y escanear QR
+              </button>
+              <button type="button" class="dl-btn-outline" id="stopQrScanBtn" onclick="stopQrScanner()" style="display: none;">
+                Detener cámara
               </button>
             </div>
-            <div class="qr-camera-preview" id="qrCameraPreview" hidden>
-              <video id="qrCameraVideo" autoplay muted playsinline aria-label="Vista de la cámara para escanear el código QR"></video>
-              <div class="qr-scan-frame" aria-hidden="true"></div>
+
+            <div class="qr-camera-viewport" id="qrViewport">
+              <video id="qrVideo" playsinline muted></video>
+              <div class="qr-scan-guide"></div>
             </div>
             <canvas id="qrCanvas" style="display: none;"></canvas>
           </div>
 
-          <p id="pairFeedback" role="status" aria-live="polite" style="margin-top: 12px; font-weight: 700; font-size: 0.92rem; overflow-wrap: anywhere;"></p>
+          <p id="pairFeedback" role="status" aria-live="polite" style="margin-top: 12px; font-weight: 700; font-size: 0.92rem;"></p>
         </div>
 
         <div class="downloader-steps">
           <h3 id="login-steps-title">Cómo vincular en segundos</h3>
           <ol>
             <li id="login-step-1">Abre <b>al-alam TV</b> en tu televisor para que muestre el <b>código QR</b> en pantalla.</li>
-            <li id="login-step-2">Escribe tu <b>correo electrónico</b> en el paso 1 para activar el botón.</li>
-            <li id="login-step-3">Pulsa <b>Iniciar escáner QR</b> y centra el código de tu televisor en el recuadro de la cámara integrada.</li>
-            <li id="login-step-4">La web detecta el código en tiempo real y envía la sesión automáticamente al televisor.</li>
+            <li id="login-step-2">Escribe tu <b>correo electrónico</b> en el paso 1 para activar el escáner.</li>
+            <li id="login-step-3">Pulsa <b>Abrir cámara y escanear QR</b> y apunta hacia el televisor.</li>
+            <li id="login-step-4">La web lee la IP, el puerto y el token del QR y envía tu sesión automáticamente.</li>
           </ol>
         </div>
       </div>
@@ -1763,7 +1751,7 @@
       </div>
 
       <div class="version-tabs" role="tablist">
-        <button type="button" class="ver-tab-btn" id="tab-tv" role="tab" aria-selected="false" onclick="selectVersion('tv')">TV / Google TV (5392527)</button>
+        <button type="button" class="ver-tab-btn" id="tab-tv" role="tab" aria-selected="false" onclick="selectVersion('tv')">TV / Google TV (9757998)</button>
         <button type="button" class="ver-tab-btn active" id="tab-mobile" role="tab" aria-selected="true" onclick="selectVersion('mobile')">Versión Android Móvil (8520539)</button>
       </div>
 
@@ -2117,16 +2105,13 @@
 <script>
   const versionData = {
     mobile: { code: "8520539", url: "http://aftv.news/8520539" },
-    tv: { code: "5392527", url: "http://aftv.news/5392527" }
+    tv: { code: "9757998", url: "http://aftv.news/9757998" }
   };
 
   let currentVersion = 'mobile';
   let currentLang = 'es';
-  let qrCameraStream = null;
-  let qrScanAnimationFrame = 0;
-  let qrLastScanAt = 0;
-  let qrScanStartedAt = 0;
-  let qrBarcodeDetector = null;
+  let qrStream = null;
+  let qrAnimationId = null;
 
   const translations = {
     es: {
@@ -2140,40 +2125,33 @@
       inst: "Iniciar sesión / Escanear QR", exp: "Ver Guía PDF",
       navLogin: "Iniciar sesión", navDescarga: "Downloader", navDispositivos: "Dispositivos", navGuia: "Guía PDF",
       loginMainTitle: "Iniciar sesión y escanear QR de TV",
-      loginMainDesc: "Escribe tu correo y escanea desde la cámara integrada en esta página el código QR de tu televisor.",
-      loginBadge: "● ESCÁNER QR INTEGRADO", loginCompat: "Misma red Wi-Fi · Detección automática",
+      loginMainDesc: "Escribe tu correo y escanea el código QR de la pantalla de tu televisor para iniciar sesión al instante sin escribir IP ni códigos.",
+      loginBadge: "● ESCÁNER QR EN VIVO", loginCompat: "Misma red Wi-Fi · Detección automática",
       loginAccountLabel: "1. Datos de tu cuenta",
-      loginQrLabel: "2. Escanea el código QR del televisor",
+      loginQrLabel: "2. Escanear código QR del televisor",
       loginNamePh: "Nombre o perfil (opcional)",
       loginEmailPh: "Correo electrónico (Proton, Tuta, Gmail...)",
-      qrHintLocked: "Ingresa tu correo electrónico arriba para habilitar el escáner.",
-      qrHintUnlocked: "La cámara se mostrará aquí mismo; centra el QR de tu televisor en el recuadro.",
-      qrStartBtn: "Iniciar escáner QR",
-      qrStopBtn: "Detener escáner",
-      qrSecureContext: "Para usar la cámara, abre esta web mediante HTTPS o localhost.",
-      qrPermissionDenied: "Permite el acceso a la cámara en tu navegador y vuelve a intentarlo.",
-      qrNoCamera: "No se encontró una cámara disponible en este dispositivo.",
-      qrCameraError: "No se pudo iniciar la cámara. Comprueba los permisos e inténtalo de nuevo.",
-      qrDecoderUnavailable: "No se pudo cargar el lector QR. Recarga la página e inténtalo de nuevo.",
+      qrHintLocked: "Ingresa tu correo electrónico arriba para habilitar la cámara.",
+      qrHintUnlocked: "Cámara habilitada. Pulsa el botón y apunta al código QR de la TV.",
+      qrStartBtn: "Abrir cámara y escanear QR",
+      qrStopBtn: "Detener cámara",
       loginStepsTitle: "Cómo vincular en segundos",
       loginS1: "Abre <b>al-alam TV</b> en tu televisor para que muestre el <b>código QR</b> en pantalla.",
-      loginS2: "Escribe tu <b>correo electrónico</b> en el paso 1 para activar el botón.",
-      loginS3: "Pulsa <b>Iniciar escáner QR</b> y centra el código de tu televisor en el recuadro de la cámara integrada.",
-      loginS4: "La web detecta el código en tiempo real y envía la sesión automáticamente al televisor.",
+      loginS2: "Escribe tu <b>correo electrónico</b> en el paso 1 para activar el escáner.",
+      loginS3: "Pulsa <b>Abrir cámara y escanear QR</b> y apunta hacia el televisor.",
+      loginS4: "La web lee la IP, el puerto y el token del QR y envía tu sesión automáticamente.",
       loginErrEmail: "Ingresa un correo electrónico válido primero.",
-      qrReadingPhoto: "Cámara activa: apunta al código QR del televisor...",
-      qrStillSearching: "Aún no se detecta el QR: acerca o aleja un poco la cámara y evita reflejos.",
-      qrInvalidPrefix: "QR detectado sin IP ni token (",
-      qrInvalidSuffix: "). Revisa el QR en pantalla.",
+      qrCamErr: "No se pudo abrir la cámara. Verifica los permisos del navegador o abre la web por HTTPS/localhost.",
+      qrInvalidErr: "Código QR no reconocido. Asegúrate de apuntar al QR de al-alam TV.",
       loginSending: "Enviando sesión al televisor en ",
-      loginSentPrefix: "✓ QR leído. Sesión enviada a ",
+      loginSentPrefix: "✓ QR detectado. Sesión enviada a ",
       loginSentSuffix: ". Revisa tu televisor.",
-      loginNetErr: "No se pudo contactar al televisor. Verifica que ambos estén en la misma red Wi-Fi",
+      loginNetErr: "No se pudo contactar al televisor. Verifica que ambos estén en la misma red Wi-Fi.",
       dlTitle: "Descarga con Downloader",
       dlDesc: "Elige la versión para TV o teléfono Android y descarga usando el código numérico o enlace directo.",
       dlBadge: "● DOWNLOADER ACTIVO", dlCompat: "Google TV · TV Box · Móvil Android",
       tabMobile: "Versión Android Móvil (8520539)",
-      tabTv: "TV / Google TV (5392527)",
+      tabTv: "TV / Google TV (9757998)",
       dlCodeLabelMobile: "Código de Downloader (Versión Android Móvil)",
       dlCodeLabelTv: "Código de Downloader (TV / Google TV)",
       dlDirectLabel: "Enlace directo:",
@@ -2242,41 +2220,34 @@
       palestineClaim: "فلسطين حرة",
       inst: "تسجيل الدخول / مسح QR", exp: "عرض دليل PDF",
       navLogin: "تسجيل الدخول", navDescarga: "Downloader", navDispositivos: "الأجهزة", navGuia: "دليل PDF",
-      loginMainTitle: "تسجيل الدخول وتصوير QR للتلفاز",
-      loginMainDesc: "أدخل بريدك الإلكتروني وامسح رمز QR الخاص بالتلفاز باستخدام الكاميرا المدمجة في هذه الصفحة.",
-      loginBadge: "● ماسح QR مدمج", loginCompat: "نفس شبكة Wi-Fi · تعرف تلقائي",
+      loginMainTitle: "تسجيل الدخول ومسح QR للتلفاز",
+      loginMainDesc: "أدخل بريدك الإلكتروني وامسح رمز QR على شاشة التلفاز لتسجيل الدخول فوراً دون كتابة عنوان IP.",
+      loginBadge: "● ماسح QR مباشر", loginCompat: "نفس شبكة Wi-Fi · تعرف تلقائي",
       loginAccountLabel: "1. بيانات حسابك",
-      loginQrLabel: "2. امسح رمز QR من التلفاز",
+      loginQrLabel: "2. مسح رمز QR من التلفاز",
       loginNamePh: "الاسم أو الملف الشخصي (اختياري)",
       loginEmailPh: "البريد الإلكتروني (Proton، Tuta، Gmail...)",
-      qrHintLocked: "أدخل بريدك الإلكتروني أعلاه لتفعيل الماسح.",
-      qrHintUnlocked: "ستظهر الكاميرا هنا؛ ضع رمز QR الخاص بالتلفاز داخل الإطار.",
-      qrStartBtn: "بدء ماسح QR",
-      qrStopBtn: "إيقاف الماسح",
-      qrSecureContext: "لاستخدام الكاميرا، افتح الموقع عبر HTTPS أو localhost.",
-      qrPermissionDenied: "اسمح للمتصفح بالوصول إلى الكاميرا ثم حاول مجدداً.",
-      qrNoCamera: "لم يتم العثور على كاميرا في هذا الجهاز.",
-      qrCameraError: "تعذر تشغيل الكاميرا. تحقق من الأذونات وحاول مجدداً.",
-      qrDecoderUnavailable: "تعذر تحميل قارئ QR. أعد تحميل الصفحة وحاول مجدداً.",
+      qrHintLocked: "أدخل بريدك الإلكتروني أعلاه لتفعيل الكاميرا.",
+      qrHintUnlocked: "الكاميرا جاهزة. اضغط الزر ووجّه الكاميرا نحو رمز QR على التلفاز.",
+      qrStartBtn: "فتح الكاميرا ومسح QR",
+      qrStopBtn: "إيقاف الكاميرا",
       loginStepsTitle: "طريقة الربط في ثوانٍ",
       loginS1: "افتح <b>al-alam TV</b> على التلفاز لإظهار <b>رمز QR</b> على الشاشة.",
-      loginS2: "اكتب <b>بريدك الإلكتروني</b> في الخطوة 1 لتفعيل الزر.",
-      loginS3: "اضغط <b>بدء ماسح QR</b> وضع رمز التلفاز داخل إطار الكاميرا المدمجة.",
-      loginS4: "يكتشف الموقع الرمز مباشرة ويرسل جلستك إلى التلفاز تلقائياً.",
+      loginS2: "اكتب <b>بريدك الإلكتروني</b> في الخطوة 1 لتفعيل الماسح.",
+      loginS3: "اضغط <b>فتح الكاميرا ومسح QR</b> ووجّه الهاتف نحو التلفاز.",
+      loginS4: "يقرأ الموقع بيانات التلفاز من الرمز ويرسل جلستك تلقائياً.",
       loginErrEmail: "يرجى إدخال بريد إلكتروني صحيح أولاً.",
-      qrReadingPhoto: "الكاميرا تعمل: وجّهها نحو رمز QR الخاص بالتلفاز...",
-      qrStillSearching: "لم يتم اكتشاف الرمز بعد: قرّب أو أبعد الكاميرا قليلاً وتجنب الانعكاس.",
-      qrInvalidPrefix: "تم قراءة QR بدون IP أو token (",
-      qrInvalidSuffix: "). تحقق من الرمز على الشاشة.",
+      qrCamErr: "تعذر فتح الكاميرا. تحقق من أذونات المتصفح.",
+      qrInvalidErr: "رمز QR غير معروف. وجه الكاميرا نحو رمز al-alam TV.",
       loginSending: "جاري إرسال الجلسة إلى التلفاز على ",
-      loginSentPrefix: "✓ تم قراءة QR وإرسال الجلسة إلى ",
+      loginSentPrefix: "✓ تم مسح QR وإرسال الجلسة إلى ",
       loginSentSuffix: ". تفقد شاشة التلفاز.",
-      loginNetErr: "تعذر الوصول إلى التلفاز. تأكد من الاتصال بنفس شبكة Wi-Fi",
+      loginNetErr: "تعذر الوصول إلى التلفاز. تأكد من الاتصال بنفس شبكة Wi-Fi.",
       dlTitle: "تحميل عبر Downloader",
       dlDesc: "اختر نسخة التلفاز أو هاتف أندرويد وحمّل عبر الكود الرقمي أو الرابط المباشر.",
       dlBadge: "● DOWNLOADER نشط", dlCompat: "Google TV · TV Box · Android",
       tabMobile: "نسخة أندرويد للموبايل (8520539)",
-      tabTv: "TV / Google TV (5392527)",
+      tabTv: "TV / Google TV (9757998)",
       dlCodeLabelMobile: "كود Downloader (نسخة أندرويد للموبايل)",
       dlCodeLabelTv: "كود Downloader (TV / Google TV)",
       dlDirectLabel: "الرابط المباشر:",
@@ -2345,41 +2316,34 @@
       palestineClaim: "Özgür Filistin",
       inst: "Giriş Yap / QR Tara", exp: "PDF Rehberi Gör",
       navLogin: "Giriş Yap", navDescarga: "Downloader", navDispositivos: "Cihazlar", navGuia: "PDF Rehber",
-      loginMainTitle: "Giriş Yap ve TV QR Kodunu Fotoğrafla",
-      loginMainDesc: "E-postanızı yazın ve TV'nizin QR kodunu bu sayfaya gömülü kamerayla tarayın.",
-      loginBadge: "● SAYFAYA GÖMÜLÜ QR TARAYICI", loginCompat: "Aynı Wi-Fi ağı · Otomatik algılama",
+      loginMainTitle: "Giriş Yap ve TV QR Kodunu Tara",
+      loginMainDesc: "E-postanızı yazın ve IP veya kod yazmadan anında oturum açmak için TV ekranındaki QR kodunu tarayın.",
+      loginBadge: "● CANLI QR TARAYICI", loginCompat: "Aynı Wi-Fi ağı · Otomatik algılama",
       loginAccountLabel: "1. Hesap bilgileriniz",
-      loginQrLabel: "2. TV QR kodunu tarayın",
+      loginQrLabel: "2. TV QR kodunu tara",
       loginNamePh: "Ad veya profil (isteğe bağlı)",
       loginEmailPh: "E-posta adresi (Proton, Tuta, Gmail...)",
-      qrHintLocked: "Tarayıcıyı etkinleştirmek için yukarıya e-posta adresinizi girin.",
-      qrHintUnlocked: "Kamera burada açılır; TV QR kodunu çerçevenin ortasına getirin.",
-      qrStartBtn: "QR tarayıcıyı başlat",
-      qrStopBtn: "Tarayıcıyı durdur",
-      qrSecureContext: "Kamerayı kullanmak için siteyi HTTPS veya localhost üzerinden açın.",
-      qrPermissionDenied: "Tarayıcıda kamera erişimine izin verip yeniden deneyin.",
-      qrNoCamera: "Bu cihazda kullanılabilir bir kamera bulunamadı.",
-      qrCameraError: "Kamera başlatılamadı. İzinleri kontrol edip yeniden deneyin.",
-      qrDecoderUnavailable: "QR okuyucu yüklenemedi. Sayfayı yenileyip yeniden deneyin.",
+      qrHintLocked: "Kamerayı etkinleştirmek için yukarıya e-posta adresinizi girin.",
+      qrHintUnlocked: "Kamera hazır. Düğmeye basın ve TV'deki QR koduna tutun.",
+      qrStartBtn: "Kamerayı aç ve QR tara",
+      qrStopBtn: "Kamerayı durdur",
       loginStepsTitle: "Saniyeler içinde nasıl bağlanır?",
       loginS1: "Ekranda <b>QR kodu</b> göstermek için TV'de <b>al-alam TV</b>'yi açın.",
-      loginS2: "Düğmeyi etkinleştirmek için 1. adıma <b>e-postanızı</b> yazın.",
-      loginS3: "<b>QR tarayıcıyı başlat</b> düğmesine basın ve TV kodunu kamera çerçevesinde ortalayın.",
-      loginS4: "Web sayfası kodu anında algılar ve oturumunuzu TV'ye otomatik gönderir.",
+      loginS2: "Tarayıcıyı etkinleştirmek için 1. adıma <b>e-postanızı</b> yazın.",
+      loginS3: "<b>Kamerayı aç ve QR tara</b>'ya basın ve TV'ye doğrultun.",
+      loginS4: "Web sayfası QR'daki bilgileri okur ve oturumunuzu otomatik gönderir.",
       loginErrEmail: "Önce geçerli bir e-posta adresi girin.",
-      qrReadingPhoto: "Kamera aktif: kamerayı TV QR koduna doğrultun...",
-      qrStillSearching: "QR henüz algılanmadı: mesafeyi ayarlayın ve yansımaları önleyin.",
-      qrInvalidPrefix: "IP veya token içermeyen QR (",
-      qrInvalidSuffix: "). Ekrandaki QR kodunu kontrol edin.",
+      qrCamErr: "Kamera açılamadı. Tarayıcı izinlerini kontrol edin.",
+      qrInvalidErr: "QR kodu tanınmadı. al-alam TV QR koduna doğrultun.",
       loginSending: "Oturum TV'ye gönderiliyor: ",
-      loginSentPrefix: "✓ QR okundu. Oturum gönderildi: ",
+      loginSentPrefix: "✓ QR algılandı. Oturum gönderildi: ",
       loginSentSuffix: ". TV ekranını kontrol edin.",
-      loginNetErr: "TV'ye ulaşılamadı. İki cihazın aynı Wi-Fi ağında olduğundan emin olun",
+      loginNetErr: "TV'ye ulaşılamadı. İki cihazın aynı Wi-Fi ağında olduğundan emin olun.",
       dlTitle: "Downloader ile Kurulum",
       dlDesc: "TV veya Android telefon sürümünü seçin ve sayısal kodu veya doğrudan bağlantıyı kullanın.",
       dlBadge: "● DOWNLOADER AKTİF", dlCompat: "Google TV · TV Box · Android Mobil",
       tabMobile: "Android Mobil Sürüm (8520539)",
-      tabTv: "TV / Google TV (5392527)",
+      tabTv: "TV / Google TV (9757998)",
       dlCodeLabelMobile: "Downloader Kodu (Android Mobil Sürüm)",
       dlCodeLabelTv: "Downloader Kodu (TV / Google TV)",
       dlDirectLabel: "Doğrudan bağlantı:",
@@ -2448,41 +2412,34 @@
       palestineClaim: "Palestina Livre",
       inst: "Entrar / Escanear QR", exp: "Ver Guia PDF",
       navLogin: "Entrar", navDescarga: "Downloader", navDispositivos: "Dispositivos", navGuia: "Guia PDF",
-      loginMainTitle: "Entrar e fotografar QR da TV",
-      loginMainDesc: "Digite seu e-mail e escaneie o QR code da TV com a câmera integrada nesta página.",
-      loginBadge: "● LEITOR QR INTEGRADO", loginCompat: "Mesma rede Wi-Fi · Detecção automática",
+      loginMainTitle: "Entrar e escanear QR da TV",
+      loginMainDesc: "Digite seu e-mail e escaneie o QR code na tela da TV para entrar na hora sem digitar IP nem códigos.",
+      loginBadge: "● LEITOR QR AO VIVO", loginCompat: "Mesma rede Wi-Fi · Detecção automática",
       loginAccountLabel: "1. Dados da sua conta",
-      loginQrLabel: "2. Escaneie o QR code da TV",
+      loginQrLabel: "2. Escanear QR code da TV",
       loginNamePh: "Nome ou perfil (opcional)",
       loginEmailPh: "E-mail (Proton, Tuta, Gmail...)",
-      qrHintLocked: "Digite seu e-mail acima para habilitar o leitor.",
-      qrHintUnlocked: "A câmera aparece aqui; centralize o QR code da TV dentro da moldura.",
-      qrStartBtn: "Iniciar leitor QR",
-      qrStopBtn: "Parar leitor",
-      qrSecureContext: "Para usar a câmera, abra este site por HTTPS ou localhost.",
-      qrPermissionDenied: "Permita o acesso à câmera no navegador e tente novamente.",
-      qrNoCamera: "Nenhuma câmera disponível foi encontrada neste dispositivo.",
-      qrCameraError: "Não foi possível iniciar a câmera. Verifique as permissões e tente novamente.",
-      qrDecoderUnavailable: "Não foi possível carregar o leitor QR. Recarregue a página e tente novamente.",
+      qrHintLocked: "Digite seu e-mail acima para habilitar a câmera.",
+      qrHintUnlocked: "Câmera habilitada. Toque no botão e aponte para o QR code da TV.",
+      qrStartBtn: "Abrir câmera e escanear QR",
+      qrStopBtn: "Parar câmera",
       loginStepsTitle: "Como vincular em segundos",
       loginS1: "Abra o <b>al-alam TV</b> na sua TV para exibir o <b>QR code</b> na tela.",
       loginS2: "Digite seu <b>e-mail</b> no passo 1 para ativar o leitor.",
-      loginS3: "Toque em <b>Iniciar leitor QR</b> e centralize o código da TV na moldura da câmera integrada.",
-      loginS4: "A página detecta o código em tempo real e envia sua sessão automaticamente à TV.",
+      loginS3: "Toque em <b>Abrir câmera e escanear QR</b> e aponte para a TV.",
+      loginS4: "A página lê IP, porta e token do QR e envia sua sessão automaticamente.",
       loginErrEmail: "Digite um e-mail válido primeiro.",
-      qrReadingPhoto: "Câmera ativa: aponte para o QR code da TV...",
-      qrStillSearching: "QR ainda não detectado: ajuste a distância e evite reflexos.",
-      qrInvalidPrefix: "QR sem IP ou token (",
-      qrInvalidSuffix: "). Confira o código na tela.",
+      qrCamErr: "Não foi possível abrir a câmera. Verifique as permissões do navegador.",
+      qrInvalidErr: "QR code não reconhecido. Aponte para o QR do al-alam TV.",
       loginSending: "Enviando sessão para a TV em ",
-      loginSentPrefix: "✓ QR lido. Sessão enviada para ",
+      loginSentPrefix: "✓ QR detectado. Sessão enviada para ",
       loginSentSuffix: ". Confira a tela da TV.",
-      loginNetErr: "Não foi possível alcançar a TV. Verifique se ambos estão na mesma rede Wi-Fi",
+      loginNetErr: "Não foi possível alcançar a TV. Verifique se ambos estão na mesma rede Wi-Fi.",
       dlTitle: "Instalação com Downloader",
       dlDesc: "Escolha a versão para TV ou celular Android e baixe usando o código numérico ou link direto.",
       dlBadge: "● DOWNLOADER ATIVO", dlCompat: "Google TV · TV Box · Android Mobile",
       tabMobile: "Versão Android Mobile (8520539)",
-      tabTv: "TV / Google TV (5392527)",
+      tabTv: "TV / Google TV (9757998)",
       dlCodeLabelMobile: "Código do Downloader (Versão Android Mobile)",
       dlCodeLabelTv: "Código do Downloader (TV / Google TV)",
       dlDirectLabel: "Link direto:",
@@ -2552,16 +2509,16 @@
     const email = document.getElementById('pairEmail').value.trim();
     const valid = isEmailValid(email);
     const box = document.getElementById('qrScannerBox');
-    const btn = document.getElementById('qrCameraToggleBtn');
+    const btn = document.getElementById('startQrScanBtn');
     const hint = document.getElementById('qrLockHint');
 
-    if (!valid && qrCameraStream) stopQrCamera();
-    btn.classList.toggle('locked-btn', !valid);
-    btn.setAttribute('aria-disabled', String(!valid));
     btn.disabled = !valid;
-    btn.textContent = qrCameraStream ? t.qrStopBtn : t.qrStartBtn;
     box.classList.toggle('locked', !valid);
     hint.textContent = valid ? t.qrHintUnlocked : t.qrHintLocked;
+
+    if (!valid && qrStream) {
+      stopQrScanner();
+    }
   }
 
   function loadSavedAccountAndParams() {
@@ -2573,6 +2530,16 @@
     } catch (e) {}
 
     updateQrScannerState();
+
+    const params = new URLSearchParams(window.location.search);
+    const ip = params.get('ip');
+    const port = params.get('port') || '8765';
+    const token = params.get('token');
+    const email = document.getElementById('pairEmail').value.trim();
+
+    if (ip && token && isEmailValid(email)) {
+      dispatchPairPayload(ip.trim(), port.trim(), token.trim().toUpperCase());
+    }
   }
 
   function parseTvQrData(rawText) {
@@ -2581,7 +2548,7 @@
 
     try {
       const urlObj = new URL(trimmed);
-      const ip = urlObj.searchParams.get('ip') || (urlObj.hostname && urlObj.hostname !== 'localhost' ? urlObj.hostname : '');
+      const ip = urlObj.searchParams.get('ip') || urlObj.hostname;
       const port = urlObj.searchParams.get('port') || urlObj.port || '8765';
       const token = urlObj.searchParams.get('token');
       if (ip && token) {
@@ -2600,25 +2567,6 @@
       }
     } catch (e) {}
 
-    const kvMatch = trimmed.match(/ip=([^&\s,;]+).*?token=([^&\s,;]+)/i);
-    if (kvMatch) {
-      const portMatch = trimmed.match(/port=([^&\s,;]+)/i);
-      return {
-        ip: kvMatch[1].trim(),
-        port: portMatch ? portMatch[1].trim() : '8765',
-        token: kvMatch[2].trim().toUpperCase()
-      };
-    }
-
-    const colonMatch = trimmed.match(/^(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})[|:/]([A-Za-z0-9_-]{4,})$/);
-    if (colonMatch) {
-      return {
-        ip: colonMatch[1],
-        port: colonMatch[2],
-        token: colonMatch[3].toUpperCase()
-      };
-    }
-
     return null;
   }
 
@@ -2634,19 +2582,12 @@
       return;
     }
 
-    if (!ip || !token) {
-      feedback.style.color = '#dc2626';
-      feedback.textContent = `${t.qrInvalidPrefix}IP/token faltante${t.qrInvalidSuffix}`;
-      return;
-    }
-
     try {
       localStorage.setItem('alalam_user_email', email);
       localStorage.setItem('alalam_user_name', displayName);
     } catch (e) {}
 
-    const cleanPort = String(port || '8765').trim();
-    const targetUrl = `http://${ip}:${cleanPort}/auth`;
+    const targetUrl = `http://${ip}:${port}/auth`;
     const payload = {
       token: token,
       email: email,
@@ -2655,201 +2596,122 @@
     };
 
     feedback.style.color = '#d97706';
-    feedback.textContent = `${t.loginSending}${ip}:${cleanPort}...`;
+    feedback.textContent = `${t.loginSending}${ip}:${port}...`;
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 7000);
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
 
     try {
       await fetch(targetUrl, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
       feedback.style.color = '#16a34a';
-      feedback.textContent = `${t.loginSentPrefix}${ip}:${cleanPort}${t.loginSentSuffix}`;
+      feedback.textContent = `${t.loginSentPrefix}${ip}:${port}${t.loginSentSuffix}`;
     } catch (err) {
       clearTimeout(timeoutId);
       feedback.style.color = '#dc2626';
-      feedback.textContent = `${t.loginNetErr} (${targetUrl})`;
+      feedback.textContent = t.loginNetErr;
     }
   }
 
-  function ensureBarcodeDetector() {
-    if (!qrBarcodeDetector && 'BarcodeDetector' in window) {
-      try {
-        qrBarcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
-      } catch (e) {
-        qrBarcodeDetector = null;
-      }
-    }
-    return qrBarcodeDetector;
-  }
-
-  async function toggleQrCamera() {
+  async function startQrScanner() {
     const t = translations[currentLang];
+    const email = document.getElementById('pairEmail').value.trim();
     const feedback = document.getElementById('pairFeedback');
 
-    if (qrCameraStream) {
-      stopQrCamera();
-      updateQrScannerState();
-      feedback.textContent = '';
-      return;
-    }
-
-    if (!isEmailValid(document.getElementById('pairEmail').value.trim())) {
+    if (!isEmailValid(email)) {
       feedback.style.color = '#dc2626';
       feedback.textContent = t.loginErrEmail;
       return;
     }
 
-    if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       feedback.style.color = '#dc2626';
-      feedback.textContent = t.qrSecureContext;
+      feedback.textContent = t.qrCamErr;
       return;
     }
 
-    ensureBarcodeDetector();
-    if (!qrBarcodeDetector && typeof jsQR !== 'function') {
-      feedback.style.color = '#dc2626';
-      feedback.textContent = t.qrDecoderUnavailable;
-      return;
-    }
+    feedback.textContent = '';
+    const video = document.getElementById('qrVideo');
+    const viewport = document.getElementById('qrViewport');
+    const startBtn = document.getElementById('startQrScanBtn');
+    const stopBtn = document.getElementById('stopQrScanBtn');
 
     try {
-      qrCameraStream = await navigator.mediaDevices.getUserMedia({
-        audio: false,
-        video: {
-          facingMode: { ideal: 'environment' },
-          width: { ideal: 1280 },
-          height: { ideal: 720 }
-        }
+      qrStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } }
       });
-
-      const video = document.getElementById('qrCameraVideo');
-      document.getElementById('qrCameraPreview').hidden = false;
-      video.srcObject = qrCameraStream;
-
-      if (video.readyState < HTMLMediaElement.HAVE_METADATA) {
-        await new Promise(resolve => {
-          video.addEventListener('loadedmetadata', resolve, { once: true });
-        });
-      }
+      video.srcObject = qrStream;
       await video.play();
 
-      qrLastScanAt = 0;
-      qrScanStartedAt = performance.now();
-      feedback.style.color = '#d97706';
-      feedback.textContent = t.qrReadingPhoto;
-      updateQrScannerState();
-      qrScanAnimationFrame = requestAnimationFrame(scanQrCameraFrame);
-    } catch (error) {
-      stopQrCamera();
+      viewport.classList.add('active');
+      startBtn.style.display = 'none';
+      stopBtn.style.display = 'inline-flex';
+
+      scanQrFrame();
+    } catch (err) {
       feedback.style.color = '#dc2626';
-      if (error && error.name === 'NotAllowedError') {
-        feedback.textContent = t.qrPermissionDenied;
-      } else if (error && error.name === 'NotFoundError') {
-        feedback.textContent = t.qrNoCamera;
-      } else {
-        feedback.textContent = t.qrCameraError;
-      }
+      feedback.textContent = t.qrCamErr;
     }
   }
 
-  function stopQrCamera() {
-    if (qrScanAnimationFrame) {
-      cancelAnimationFrame(qrScanAnimationFrame);
-      qrScanAnimationFrame = 0;
-    }
-
-    if (qrCameraStream) {
-      qrCameraStream.getTracks().forEach(track => track.stop());
-      qrCameraStream = null;
-    }
-
-    const video = document.getElementById('qrCameraVideo');
-    const preview = document.getElementById('qrCameraPreview');
-    if (video) video.srcObject = null;
-    if (preview) preview.hidden = true;
-
-    const button = document.getElementById('qrCameraToggleBtn');
-    if (button) button.textContent = translations[currentLang].qrStartBtn;
-  }
-
-  async function readQrFromCanvas(canvas) {
-    if (qrBarcodeDetector) {
-      try {
-        const barcodes = await qrBarcodeDetector.detect(canvas);
-        if (Array.isArray(barcodes) && barcodes.length > 0 && barcodes[0].rawValue) {
-          return barcodes[0].rawValue;
-        }
-      } catch (e) {}
-    }
-
-    if (typeof jsQR === 'function') {
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const code = jsQR(imageData.data, imageData.width, imageData.height, {
-        inversionAttempts: 'attemptBoth'
-      });
-      if (code && code.data) {
-        return code.data;
-      }
-    }
-
-    return null;
-  }
-
-  async function scanQrCameraFrame(timestamp) {
-    if (!qrCameraStream) return;
-
-    qrScanAnimationFrame = requestAnimationFrame(scanQrCameraFrame);
-    if (timestamp - qrLastScanAt < 180) return;
-
-    const video = document.getElementById('qrCameraVideo');
-    if (video.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA || !video.videoWidth || !video.videoHeight) return;
-    qrLastScanAt = timestamp;
-
+  function scanQrFrame() {
+    const video = document.getElementById('qrVideo');
     const canvas = document.getElementById('qrCanvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const scale = Math.min(1, 720 / video.videoWidth);
-    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
-    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
 
-    try {
+    if (!qrStream) return;
+
+    if (video.readyState === video.HAVE_ENOUGH_DATA) {
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const rawValue = await readQrFromCanvas(canvas);
 
-      if (!rawValue) {
-        if (timestamp - qrScanStartedAt > 7000) {
-          const feedback = document.getElementById('pairFeedback');
-          feedback.style.color = '#d97706';
-          feedback.textContent = translations[currentLang].qrStillSearching;
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      if (typeof jsQR === 'function') {
+        const code = jsQR(imageData.data, imageData.width, imageData.height, {
+          inversionAttempts: 'dontInvert'
+        });
+
+        if (code && code.data) {
+          const parsed = parseTvQrData(code.data);
+          if (parsed) {
+            stopQrScanner();
+            dispatchPairPayload(parsed.ip, parsed.port, parsed.token);
+            return;
+          } else {
+            const feedback = document.getElementById('pairFeedback');
+            feedback.style.color = '#dc2626';
+            feedback.textContent = translations[currentLang].qrInvalidErr;
+          }
         }
-        return;
       }
-
-      const parsed = parseTvQrData(rawValue);
-      if (!parsed) {
-        const feedback = document.getElementById('pairFeedback');
-        feedback.style.color = '#dc2626';
-        feedback.textContent = `${translations[currentLang].qrInvalidPrefix}${rawValue}${translations[currentLang].qrInvalidSuffix}`;
-        return;
-      }
-
-      stopQrCamera();
-      updateQrScannerState();
-      dispatchPairPayload(parsed.ip, parsed.port, parsed.token);
-    } catch (error) {
-      stopQrCamera();
-      updateQrScannerState();
-      const feedback = document.getElementById('pairFeedback');
-      feedback.style.color = '#dc2626';
-      feedback.textContent = translations[currentLang].qrCameraError;
     }
+
+    qrAnimationId = requestAnimationFrame(scanQrFrame);
+  }
+
+  function stopQrScanner() {
+    if (qrAnimationId) {
+      cancelAnimationFrame(qrAnimationId);
+      qrAnimationId = null;
+    }
+    if (qrStream) {
+      qrStream.getTracks().forEach(track => track.stop());
+      qrStream = null;
+    }
+
+    const video = document.getElementById('qrVideo');
+    video.srcObject = null;
+
+    document.getElementById('qrViewport').classList.remove('active');
+    document.getElementById('startQrScanBtn').style.display = 'inline-block';
+    document.getElementById('stopQrScanBtn').style.display = 'none';
   }
 
   function setupPdfCompatibility() {
@@ -2964,6 +2826,8 @@
     document.getElementById('login-qr-label').innerText = t.loginQrLabel;
     document.getElementById('pairDisplayName').placeholder = t.loginNamePh;
     document.getElementById('pairEmail').placeholder = t.loginEmailPh;
+    document.getElementById('startQrScanBtn').innerText = t.qrStartBtn;
+    document.getElementById('stopQrScanBtn').innerText = t.qrStopBtn;
     document.getElementById('login-steps-title').innerText = t.loginStepsTitle;
     document.getElementById('login-step-1').innerHTML = t.loginS1;
     document.getElementById('login-step-2').innerHTML = t.loginS2;
@@ -3109,10 +2973,7 @@
     }, 180);
   });
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && qrCameraStream) stopQrCamera();
-  });
-  window.addEventListener('pagehide', stopQrCamera);
+  window.addEventListener('beforeunload', stopQrScanner);
 
   document.querySelectorAll('.faq-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -3125,4 +2986,4 @@
 </script>
 
 </body>
-</html>
+  </html>
