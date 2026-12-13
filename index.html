@@ -1732,7 +1732,7 @@
             <canvas id="qrCanvas" style="display: none;"></canvas>
           </div>
 
-          <p id="pairFeedback" role="status" aria-live="polite" style="margin-top: 12px; font-weight: 700; font-size: 0.92rem;"></p>
+          <p id="pairFeedback" role="status" aria-live="polite" style="margin-top: 12px; font-weight: 700; font-size: 0.92rem; overflow-wrap: anywhere;"></p>
         </div>
 
         <div class="downloader-steps">
@@ -2125,6 +2125,8 @@
   let qrCameraStream = null;
   let qrScanAnimationFrame = 0;
   let qrLastScanAt = 0;
+  let qrScanStartedAt = 0;
+  let qrBarcodeDetector = null;
 
   const translations = {
     es: {
@@ -2159,9 +2161,10 @@
       loginS3: "Pulsa <b>Iniciar escáner QR</b> y centra el código de tu televisor en el recuadro de la cámara integrada.",
       loginS4: "La web detecta el código en tiempo real y envía la sesión automáticamente al televisor.",
       loginErrEmail: "Ingresa un correo electrónico válido primero.",
-      qrReadingPhoto: "Buscando código QR...",
-      qrPhotoLoadErr: "No se pudo iniciar el lector de cámara.",
-      qrInvalidErr: "El QR detectado no contiene datos válidos de al-alam TV. Mantén la cámara centrada en el QR correcto.",
+      qrReadingPhoto: "Cámara activa: apunta al código QR del televisor...",
+      qrStillSearching: "Aún no se detecta el QR: acerca o aleja un poco la cámara y evita reflejos.",
+      qrInvalidPrefix: "QR detectado sin IP ni token (",
+      qrInvalidSuffix: "). Revisa el QR en pantalla.",
       loginSending: "Enviando sesión al televisor en ",
       loginSentPrefix: "✓ QR leído. Sesión enviada a ",
       loginSentSuffix: ". Revisa tu televisor.",
@@ -2219,7 +2222,7 @@
       dz:"Argelia", sa:"Arabia Saudí", bh:"Baréin", km:"Comoras", dj:"Yibuti", eg:"Egipto", ae:"E. Árabes", iq:"Irak", jo:"Jordania", kw:"Kuwait", lb:"Líbano", ly:"Libia", ma:"Marruecos", mr:"Mauritania", om:"Omán", ps:"Palestina", qa:"Catar", so:"Somalia", sd:"Sudán", sy:"Siria", tn:"Túnez", ye:"Yemen",
       esp:"España", tur:"Turquía", bra:"Brasil", fra:"Francia", ale:"Alemania", ita:"Italia", chi:"China", jap:"Japón", col:"Colombia",
       tv: "Experiencia Visual en Alta Resolución",
-      tvSub: "Explora las vistas principales de al-alam TV: guía de programación por países y marcadores deportivos en tiempo real.",
+      tvSub: "Explora las vistas principales de al-alam TV: guía de programação por países y marcadores deportivos en tiempo real.",
       guiTv1T: "Guía de Programación y 168 Países",
       guiTv1D: "Navegación por países, categorías, favoritos y buscador rápido en pantalla grande.",
       guiTv2T: "Al Alam Sports en Tiempo Real",
@@ -2261,9 +2264,10 @@
       loginS3: "اضغط <b>بدء ماسح QR</b> وضع رمز التلفاز داخل إطار الكاميرا المدمجة.",
       loginS4: "يكتشف الموقع الرمز مباشرة ويرسل جلستك إلى التلفاز تلقائياً.",
       loginErrEmail: "يرجى إدخال بريد إلكتروني صحيح أولاً.",
-      qrReadingPhoto: "جارٍ البحث عن رمز QR...",
-      qrPhotoLoadErr: "تعذر تشغيل قارئ الكاميرا.",
-      qrInvalidErr: "رمز QR المكتشف لا يحتوي على بيانات صالحة لـ al-alam TV. وجّه الكاميرا إلى الرمز الصحيح.",
+      qrReadingPhoto: "الكاميرا تعمل: وجّهها نحو رمز QR الخاص بالتلفاز...",
+      qrStillSearching: "لم يتم اكتشاف الرمز بعد: قرّب أو أبعد الكاميرا قليلاً وتجنب الانعكاس.",
+      qrInvalidPrefix: "تم قراءة QR بدون IP أو token (",
+      qrInvalidSuffix: "). تحقق من الرمز على الشاشة.",
       loginSending: "جاري إرسال الجلسة إلى التلفاز على ",
       loginSentPrefix: "✓ تم قراءة QR وإرسال الجلسة إلى ",
       loginSentSuffix: ". تفقد شاشة التلفاز.",
@@ -2363,9 +2367,10 @@
       loginS3: "<b>QR tarayıcıyı başlat</b> düğmesine basın ve TV kodunu kamera çerçevesinde ortalayın.",
       loginS4: "Web sayfası kodu anında algılar ve oturumunuzu TV'ye otomatik gönderir.",
       loginErrEmail: "Önce geçerli bir e-posta adresi girin.",
-      qrReadingPhoto: "QR kodu aranıyor...",
-      qrPhotoLoadErr: "Kamera okuyucusu başlatılamadı.",
-      qrInvalidErr: "Algılanan QR kodunda geçerli al-alam TV verisi yok. Kamerayı doğru QR koduna yöneltin.",
+      qrReadingPhoto: "Kamera aktif: kamerayı TV QR koduna doğrultun...",
+      qrStillSearching: "QR henüz algılanmadı: mesafeyi ayarlayın ve yansımaları önleyin.",
+      qrInvalidPrefix: "IP veya token içermeyen QR (",
+      qrInvalidSuffix: "). Ekrandaki QR kodunu kontrol edin.",
       loginSending: "Oturum TV'ye gönderiliyor: ",
       loginSentPrefix: "✓ QR okundu. Oturum gönderildi: ",
       loginSentSuffix: ". TV ekranını kontrol edin.",
@@ -2465,9 +2470,10 @@
       loginS3: "Toque em <b>Iniciar leitor QR</b> e centralize o código da TV na moldura da câmera integrada.",
       loginS4: "A página detecta o código em tempo real e envia sua sessão automaticamente à TV.",
       loginErrEmail: "Digite um e-mail válido primeiro.",
-      qrReadingPhoto: "Procurando o QR code...",
-      qrPhotoLoadErr: "Não foi possível iniciar o leitor da câmera.",
-      qrInvalidErr: "O QR code detectado não contém dados válidos do al-alam TV. Aponte para o código correto.",
+      qrReadingPhoto: "Câmera ativa: aponte para o QR code da TV...",
+      qrStillSearching: "QR ainda não detectado: ajuste a distância e evite reflexos.",
+      qrInvalidPrefix: "QR sem IP ou token (",
+      qrInvalidSuffix: "). Confira o código na tela.",
       loginSending: "Enviando sessão para a TV em ",
       loginSentPrefix: "✓ QR lido. Sessão enviada para ",
       loginSentSuffix: ". Confira a tela da TV.",
@@ -2585,7 +2591,7 @@
 
     try {
       const urlObj = new URL(trimmed);
-      const ip = urlObj.searchParams.get('ip') || urlObj.hostname;
+      const ip = urlObj.searchParams.get('ip') || (urlObj.hostname && urlObj.hostname !== 'localhost' ? urlObj.hostname : '');
       const port = urlObj.searchParams.get('port') || urlObj.port || '8765';
       const token = urlObj.searchParams.get('token');
       if (ip && token) {
@@ -2603,6 +2609,25 @@
         };
       }
     } catch (e) {}
+
+    const kvMatch = trimmed.match(/ip=([^&\s,;]+).*?token=([^&\s,;]+)/i);
+    if (kvMatch) {
+      const portMatch = trimmed.match(/port=([^&\s,;]+)/i);
+      return {
+        ip: kvMatch[1].trim(),
+        port: portMatch ? portMatch[1].trim() : '8765',
+        token: kvMatch[2].trim().toUpperCase()
+      };
+    }
+
+    const colonMatch = trimmed.match(/^(\d{1,3}(?:\.\d{1,3}){3}):(\d{2,5})[|:/]([A-Za-z0-9_-]{4,})$/);
+    if (colonMatch) {
+      return {
+        ip: colonMatch[1],
+        port: colonMatch[2],
+        token: colonMatch[3].toUpperCase()
+      };
+    }
 
     return null;
   }
@@ -2656,6 +2681,17 @@
     }
   }
 
+  function ensureBarcodeDetector() {
+    if (!qrBarcodeDetector && 'BarcodeDetector' in window) {
+      try {
+        qrBarcodeDetector = new window.BarcodeDetector({ formats: ['qr_code'] });
+      } catch (e) {
+        qrBarcodeDetector = null;
+      }
+    }
+    return qrBarcodeDetector;
+  }
+
   async function toggleQrCamera() {
     const t = translations[currentLang];
     const feedback = document.getElementById('pairFeedback');
@@ -2679,7 +2715,8 @@
       return;
     }
 
-    if (typeof jsQR !== 'function') {
+    ensureBarcodeDetector();
+    if (!qrBarcodeDetector && typeof jsQR !== 'function') {
       feedback.style.color = '#dc2626';
       feedback.textContent = t.qrDecoderUnavailable;
       return;
@@ -2698,9 +2735,16 @@
       const video = document.getElementById('qrCameraVideo');
       document.getElementById('qrCameraPreview').hidden = false;
       video.srcObject = qrCameraStream;
+
+      if (video.readyState < HTMLMediaElement.HAVE_METADATA) {
+        await new Promise(resolve => {
+          video.addEventListener('loadedmetadata', resolve, { once: true });
+        });
+      }
       await video.play();
 
       qrLastScanAt = 0;
+      qrScanStartedAt = performance.now();
       feedback.style.color = '#d97706';
       feedback.textContent = t.qrReadingPhoto;
       updateQrScannerState();
@@ -2738,11 +2782,35 @@
     if (button) button.textContent = translations[currentLang].qrStartBtn;
   }
 
-  function scanQrCameraFrame(timestamp) {
+  async function readQrFromCanvas(canvas) {
+    if (qrBarcodeDetector) {
+      try {
+        const barcodes = await qrBarcodeDetector.detect(canvas);
+        if (Array.isArray(barcodes) && barcodes.length > 0 && barcodes[0].rawValue) {
+          return barcodes[0].rawValue;
+        }
+      } catch (e) {}
+    }
+
+    if (typeof jsQR === 'function') {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const code = jsQR(imageData.data, imageData.width, imageData.height, {
+        inversionAttempts: 'attemptBoth'
+      });
+      if (code && code.data) {
+        return code.data;
+      }
+    }
+
+    return null;
+  }
+
+  async function scanQrCameraFrame(timestamp) {
     if (!qrCameraStream) return;
 
     qrScanAnimationFrame = requestAnimationFrame(scanQrCameraFrame);
-    if (timestamp - qrLastScanAt < 160) return;
+    if (timestamp - qrLastScanAt < 180) return;
 
     const video = document.getElementById('qrCameraVideo');
     if (video.readyState < HTMLMediaElement.HAVE_ENOUGH_DATA || !video.videoWidth || !video.videoHeight) return;
@@ -2750,24 +2818,28 @@
 
     const canvas = document.getElementById('qrCanvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const scale = Math.min(1, 1280 / video.videoWidth);
-    canvas.width = Math.round(video.videoWidth * scale);
-    canvas.height = Math.round(video.videoHeight * scale);
+    const scale = Math.min(1, 720 / video.videoWidth);
+    canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+    canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
 
     try {
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const code = jsQR(imageData.data, imageData.width, imageData.height, {
-        inversionAttempts: 'attemptBoth'
-      });
+      const rawValue = await readQrFromCanvas(canvas);
 
-      if (!code || !code.data) return;
+      if (!rawValue) {
+        if (timestamp - qrScanStartedAt > 7000) {
+          const feedback = document.getElementById('pairFeedback');
+          feedback.style.color = '#d97706';
+          feedback.textContent = translations[currentLang].qrStillSearching;
+        }
+        return;
+      }
 
-      const parsed = parseTvQrData(code.data);
+      const parsed = parseTvQrData(rawValue);
       if (!parsed) {
         const feedback = document.getElementById('pairFeedback');
         feedback.style.color = '#dc2626';
-        feedback.textContent = translations[currentLang].qrInvalidErr;
+        feedback.textContent = `${translations[currentLang].qrInvalidPrefix}${rawValue}${translations[currentLang].qrInvalidSuffix}`;
         return;
       }
 
