@@ -2168,7 +2168,7 @@
       loginSending: "Enviando sesión al televisor en ",
       loginSentPrefix: "✓ QR leído. Sesión enviada a ",
       loginSentSuffix: ". Revisa tu televisor.",
-      loginNetErr: "No se pudo contactar al televisor. Verifica que ambos estén en la misma red Wi-Fi.",
+      loginNetErr: "No se pudo contactar al televisor. Verifica que ambos estén en la misma red Wi-Fi",
       dlTitle: "Descarga con Downloader",
       dlDesc: "Elige la versión para TV o teléfono Android y descarga usando el código numérico o enlace directo.",
       dlBadge: "● DOWNLOADER ACTIVO", dlCompat: "Google TV · TV Box · Móvil Android",
@@ -2222,7 +2222,7 @@
       dz:"Argelia", sa:"Arabia Saudí", bh:"Baréin", km:"Comoras", dj:"Yibuti", eg:"Egipto", ae:"E. Árabes", iq:"Irak", jo:"Jordania", kw:"Kuwait", lb:"Líbano", ly:"Libia", ma:"Marruecos", mr:"Mauritania", om:"Omán", ps:"Palestina", qa:"Catar", so:"Somalia", sd:"Sudán", sy:"Siria", tn:"Túnez", ye:"Yemen",
       esp:"España", tur:"Turquía", bra:"Brasil", fra:"Francia", ale:"Alemania", ita:"Italia", chi:"China", jap:"Japón", col:"Colombia",
       tv: "Experiencia Visual en Alta Resolución",
-      tvSub: "Explora las vistas principales de al-alam TV: guía de programação por países y marcadores deportivos en tiempo real.",
+      tvSub: "Explora las vistas principales de al-alam TV: guía de programación por países y marcadores deportivos en tiempo real.",
       guiTv1T: "Guía de Programación y 168 Países",
       guiTv1D: "Navegación por países, categorías, favoritos y buscador rápido en pantalla grande.",
       guiTv2T: "Al Alam Sports en Tiempo Real",
@@ -2271,7 +2271,7 @@
       loginSending: "جاري إرسال الجلسة إلى التلفاز على ",
       loginSentPrefix: "✓ تم قراءة QR وإرسال الجلسة إلى ",
       loginSentSuffix: ". تفقد شاشة التلفاز.",
-      loginNetErr: "تعذر الوصول إلى التلفاز. تأكد من الاتصال بنفس شبكة Wi-Fi.",
+      loginNetErr: "تعذر الوصول إلى التلفاز. تأكد من الاتصال بنفس شبكة Wi-Fi",
       dlTitle: "تحميل عبر Downloader",
       dlDesc: "اختر نسخة التلفاز أو هاتف أندرويد وحمّل عبر الكود الرقمي أو الرابط المباشر.",
       dlBadge: "● DOWNLOADER نشط", dlCompat: "Google TV · TV Box · Android",
@@ -2374,7 +2374,7 @@
       loginSending: "Oturum TV'ye gönderiliyor: ",
       loginSentPrefix: "✓ QR okundu. Oturum gönderildi: ",
       loginSentSuffix: ". TV ekranını kontrol edin.",
-      loginNetErr: "TV'ye ulaşılamadı. İki cihazın aynı Wi-Fi ağında olduğundan emin olun.",
+      loginNetErr: "TV'ye ulaşılamadı. İki cihazın aynı Wi-Fi ağında olduğundan emin olun",
       dlTitle: "Downloader ile Kurulum",
       dlDesc: "TV veya Android telefon sürümünü seçin ve sayısal kodu veya doğrudan bağlantıyı kullanın.",
       dlBadge: "● DOWNLOADER AKTİF", dlCompat: "Google TV · TV Box · Android Mobil",
@@ -2477,7 +2477,7 @@
       loginSending: "Enviando sessão para a TV em ",
       loginSentPrefix: "✓ QR lido. Sessão enviada para ",
       loginSentSuffix: ". Confira a tela da TV.",
-      loginNetErr: "Não foi possível alcançar a TV. Verifique se ambos estão na mesma rede Wi-Fi.",
+      loginNetErr: "Não foi possível alcançar a TV. Verifique se ambos estão na mesma rede Wi-Fi",
       dlTitle: "Instalação com Downloader",
       dlDesc: "Escolha a versão para TV ou celular Android e baixe usando o código numérico ou link direto.",
       dlBadge: "● DOWNLOADER ATIVO", dlCompat: "Google TV · TV Box · Android Mobile",
@@ -2573,16 +2573,6 @@
     } catch (e) {}
 
     updateQrScannerState();
-
-    const params = new URLSearchParams(window.location.search);
-    const ip = params.get('ip');
-    const port = params.get('port') || '8765';
-    const token = params.get('token');
-    const email = document.getElementById('pairEmail').value.trim();
-
-    if (ip && token && isEmailValid(email)) {
-      dispatchPairPayload(ip.trim(), port.trim(), token.trim().toUpperCase());
-    }
   }
 
   function parseTvQrData(rawText) {
@@ -2644,12 +2634,19 @@
       return;
     }
 
+    if (!ip || !token) {
+      feedback.style.color = '#dc2626';
+      feedback.textContent = `${t.qrInvalidPrefix}IP/token faltante${t.qrInvalidSuffix}`;
+      return;
+    }
+
     try {
       localStorage.setItem('alalam_user_email', email);
       localStorage.setItem('alalam_user_name', displayName);
     } catch (e) {}
 
-    const targetUrl = `http://${ip}:${port}/auth`;
+    const cleanPort = String(port || '8765').trim();
+    const targetUrl = `http://${ip}:${cleanPort}/auth`;
     const payload = {
       token: token,
       email: email,
@@ -2658,26 +2655,26 @@
     };
 
     feedback.style.color = '#d97706';
-    feedback.textContent = `${t.loginSending}${ip}:${port}...`;
+    feedback.textContent = `${t.loginSending}${ip}:${cleanPort}...`;
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
+    const timeoutId = setTimeout(() => controller.abort(), 7000);
 
     try {
       await fetch(targetUrl, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: JSON.stringify(payload),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
       feedback.style.color = '#16a34a';
-      feedback.textContent = `${t.loginSentPrefix}${ip}:${port}${t.loginSentSuffix}`;
+      feedback.textContent = `${t.loginSentPrefix}${ip}:${cleanPort}${t.loginSentSuffix}`;
     } catch (err) {
       clearTimeout(timeoutId);
       feedback.style.color = '#dc2626';
-      feedback.textContent = t.loginNetErr;
+      feedback.textContent = `${t.loginNetErr} (${targetUrl})`;
     }
   }
 
