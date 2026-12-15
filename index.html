@@ -123,6 +123,16 @@
       color: var(--rojo);
     }
 
+    .nav-links a.nav-player-btn {
+      background-color: var(--tinta);
+      color: #ffffff;
+    }
+
+    .nav-links a.nav-player-btn:hover {
+      background-color: var(--rojo);
+      color: #ffffff;
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
@@ -345,6 +355,27 @@
       flex-wrap: wrap;
       gap: 12px;
       width: 100%;
+    }
+
+    .btn-player-access {
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      background-color: var(--tinta);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-player-access:hover {
+      background-color: var(--rojo);
+      transform: translateY(-2px);
     }
 
     .btn-hero {
@@ -1564,6 +1595,7 @@
   </a>
 
   <ul class="nav-links" id="navLinks">
+    <li><a href="reproductor.html" class="nav-player-btn" id="nav-player" onclick="closeMenu()">Reproductor TV</a></li>
     <li><a href="#iniciar-sesion" id="nav-login" onclick="closeMenu()">Iniciar sesión</a></li>
     <li><a href="#descarga-downloader" id="nav-descarga" onclick="closeMenu()">Downloader</a></li>
     <li><a href="#ventajas" id="nav-ventajas" onclick="closeMenu()">Ventajas</a></li>
@@ -1633,6 +1665,10 @@
         </p>
 
         <div class="hero-cta-group">
+          <a href="reproductor.html" class="btn-player-access" id="btn-player-access">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span id="btn-player-text">Abrir Reproductor</span>
+          </a>
           <a href="#iniciar-sesion" class="btn-hero" id="btn-instalar">Iniciar sesión / Escanear QR</a>
           <a href="#descarga-downloader" class="btn-secondary">Downloader: 7630338 / 9757998</a>
           <a href="#guia-pdf" class="btn-secondary" id="btn-guia">Ver Guía PDF</a>
@@ -1836,7 +1872,7 @@
     </div>
   </section>
 
-  <!-- TV SHOWCASE: 2 TVS LADO A LADO -->
+  <!-- TV SHOWCASE: 2 TVs LADO A LADO -->
   <section>
     <div class="section-head">
       <span class="section-kicker">Pantalla grande · Interfaz oficial</span>
@@ -2093,11 +2129,12 @@
       <span>© 2026 <b class="firma">al-alam TV</b> · Maicao, La Guajira</span>
     </div>
     <p>
+      <a href="reproductor.html" id="footer-player-link">Reproductor TV</a> ·
       WhatsApp: <a href="https://wa.me/573238383034" target="_blank" rel="noopener noreferrer">+57 323 838 3034</a> ·
       Email: <a href="mailto:ahmed2004kassem@proton.me">ahmed2004kassem@proton.me</a>
     </p>
     <p class="legal-note" id="legal-note">
-      Nota: El servicio provee la instalación y organización de fuentes abiertas y gratuitas disponibles en internet. La disponibilidad, calidad y estabilidad de cada señal externa dependen exclusivamente de sus emisores o servidores de origen.
+      Nota: El servicio provee la instalación y organización de fuentes abiertas y gratuitas disponibles en internet. La disponibilidad, qualidade y estabilidad de cada señal externa dependen exclusivamente de sus emisores o servidores de origen.
     </p>
   </div>
 </footer>
@@ -2122,6 +2159,9 @@
       hero: "Accede a <b>169 países</b> y <b>más de 11.000 canales internacionales</b>, deportes en vivo y toda la Liga Árabe en <b>FULL HD</b> con arranque ultra rápido mediante caché integrada.",
       palestineKicker: "Justicia y soberanía",
       palestineClaim: "Palestina Libre",
+      navPlayer: "Reproductor TV",
+      btnPlayer: "Abrir Reproductor",
+      footerPlayer: "Reproductor TV",
       inst: "Iniciar sesión / Escanear QR", exp: "Ver Guía PDF",
       navLogin: "Iniciar sesión", navDescarga: "Downloader", navDispositivos: "Dispositivos", navGuia: "Guía PDF",
       loginMainTitle: "Iniciar sesión y escanear QR de TV",
@@ -2204,11 +2244,11 @@
       guiTv1T: "Guía de Programación y 168 Países",
       guiTv1D: "Navegación por países, categorías, favoritos y buscador rápido en pantalla grande.",
       guiTv2T: "Al Alam Sports en Tiempo Real",
-      guiTv2D: "Marcadores en directo, posesión, tiros a puerta y eventos de ligas internacionais.",
+      guiTv2D: "Marcadores en directo, posesión, tiros a puerta y eventos de ligas internacionales.",
       hwT: "Compatible con Onn Streaming Stick, TV Box y Android", hwD: "Optimizado para dispositivos certificados con Google TV y equipos seleccionados para máximo rendimiento.",
       sT: "¿Buscas un canal en específico?", sD: "Escribe el nombre del canal o código de país para verificar disponibilidad en el catálogo.", sP: "Ej: Al Jazeera, Real Madrid TV, Caracol, CNN...", sR: "✅ ¡Disponible en el catálogo!",
       sNotFound: "Sin coincidencias exactas en el índice actual. Consúltalo por WhatsApp.",
-      legal: "Nota: El servicio provee la instalación y organização de fuentes abiertas y gratuitas disponíveis en internet. La disponibilidad, calidad y estabilidad de cada señal externa dependen exclusivamente de sus emisores o servidores de origen."
+      legal: "Nota: El servicio provee la instalación y organización de fuentes abiertas y gratuitas disponibles en internet. La disponibilidad, calidad y estabilidad de cada señal externa dependen exclusivamente de sus emisores o servidores de origen."
     },
     ar: {
       load: "جاري تحميل al-alam TV...",
@@ -2218,6 +2258,9 @@
       hero: "شاهد <b>169 دولة</b> و<b>أكثر من 11,000 قناة دولية</b>، ورياضة مباشرة ومحتوى الدوري العربي بجودة <b>FULL HD</b> مع تشغيل فائق السرعة بفضل الذاكرة المؤقتة.",
       palestineKicker: "عدالة وسيادة",
       palestineClaim: "فلسطين حرة",
+      navPlayer: "مشغل TV",
+      btnPlayer: "فتح المشغل",
+      footerPlayer: "مشغل TV",
       inst: "تسجيل الدخول / مسح QR", exp: "عرض دليل PDF",
       navLogin: "تسجيل الدخول", navDescarga: "Downloader", navDispositivos: "الأجهزة", navGuia: "دليل PDF",
       loginMainTitle: "تسجيل الدخول ومسح QR للتلفاز",
@@ -2314,6 +2357,9 @@
       hero: "Entegre önbellek ile ultra hızlı açılış sayesinde <b>169 ülke</b>, <b>11.000'den fazla uluslararası kanal</b>, canlı spor ve Arap Ligi içeriklerine <b>FULL HD</b> erişin.",
       palestineKicker: "Adalet ve egemenlik",
       palestineClaim: "Özgür Filistin",
+      navPlayer: "TV Oynatıcı",
+      btnPlayer: "Oynatıcıyı Aç",
+      footerPlayer: "TV Oynatıcı",
       inst: "Giriş Yap / QR Tara", exp: "PDF Rehberi Gör",
       navLogin: "Giriş Yap", navDescarga: "Downloader", navDispositivos: "Cihazlar", navGuia: "PDF Rehber",
       loginMainTitle: "Giriş Yap ve TV QR Kodunu Tara",
@@ -2410,6 +2456,9 @@
       hero: "Acesse <b>169 países</b> e <b>mais de 11.000 canais internacionais</b>, esportes ao vivo e toda a Liga Árabe em <b>FULL HD</b> com inicialização ultra rápida via cache integrado.",
       palestineKicker: "Justiça e soberania",
       palestineClaim: "Palestina Livre",
+      navPlayer: "Player TV",
+      btnPlayer: "Abrir Player",
+      footerPlayer: "Player TV",
       inst: "Entrar / Escanear QR", exp: "Ver Guia PDF",
       navLogin: "Entrar", navDescarga: "Downloader", navDispositivos: "Dispositivos", navGuia: "Guia PDF",
       loginMainTitle: "Entrar e escanear QR da TV",
@@ -2811,6 +2860,9 @@
     document.getElementById('hero-p').innerHTML = t.hero;
     document.getElementById('palestine-kicker').innerText = t.palestineKicker;
     document.getElementById('palestine-claim').innerText = t.palestineClaim;
+    document.getElementById('nav-player').innerText = t.navPlayer;
+    document.getElementById('btn-player-text').innerText = t.btnPlayer;
+    document.getElementById('footer-player-link').innerText = t.footerPlayer;
     document.getElementById('btn-instalar').innerText = t.inst;
     document.getElementById('btn-guia').innerText = t.exp;
     document.getElementById('nav-login').innerText = t.navLogin;
@@ -2986,4 +3038,4 @@
 </script>
 
 </body>
-</html>
+  </html>
